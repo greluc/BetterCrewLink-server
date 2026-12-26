@@ -12,6 +12,7 @@ COPY src/ src/
 COPY types/ types/
 COPY tests/ tests/
 COPY views/ views/
+COPY public/ public/
 COPY config/peerConfig.example.yml config/
 RUN --network=none yarn test
 

@@ -1,0 +1,70 @@
+name: Server reference
+
+on:
+  push:
+    branches:
+      - codex/bcl-parity-b0-b2
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    name: Linux ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: amd64
+            node_arch: x64
+          - runner: ubuntu-24.04-arm
+            platform: arm64
+            node_arch: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '26.15.1'
+          package-manager-cache: false
+      - name: Verify native toolchain and compile
+        run: |
+          test "$(node -p process.arch)" = "${{ matrix.node_arch }}"
+          test "$(dpkg --print-architecture)" = "${{ matrix.platform }}"
+          npm install --prefix "$RUNNER_TEMP/tool" --ignore-scripts --no-audit --no-fund yarn@1.22.22
+          export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
+          yarn install --frozen-lockfile --non-interactive --ignore-scripts
+          yarn compile
+      - name: Compare all server cases including HTTPS
+        run: |
+          node --test --test-reporter=spec --test-reporter-destination=stdout \
+            --test-reporter=./tests/parity/verify.mjs --test-reporter-destination="$RUNNER_TEMP/server.json" \
+            'tests/*.test.cjs' 'tests/parity/*.test.cjs' tests/parity/tls.cjs
+      - name: Exercise the final non-root image without external networking
+        run: |
+          docker build --platform linux/${{ matrix.platform }} --iidfile "$RUNNER_TEMP/image" .
+          image="$(cat "$RUNNER_TEMP/image")"
+          test "$(docker image inspect -f '{{.Architecture}}' "$image")" = "${{ matrix.platform }}"
+          id="$(docker run --network none --read-only --cap-drop ALL --detach "$image")"
+          trap 'docker rm -f "$id" >/dev/null' EXIT
+          for i in {1..20}; do
+            if docker exec "$id" /nodejs/bin/node -e 'const assert = require("node:assert/strict"); assert.notEqual(process.getuid(),0); fetch("http://127.0.0.1:9736/health",{signal:AbortSignal.timeout(2000)}).then(async response=>{assert.equal(response.status,200); const data=await response.json(); assert.equal(data.connectionCount,0); assert.equal(data.lobbiesCount,0)})'; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Retain the case report and image ID
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: server-${{ matrix.platform }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/server.json
+            ${{ runner.temp }}/image
+          if-no-files-found: error
+          retention-days: 14

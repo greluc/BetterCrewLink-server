@@ -1,0 +1,381 @@
+{
+  "format": 1,
+  "source": "8c7972053a05ab43c7146dc9c0687e6f5c82d541",
+  "review": "pending",
+  "files": {
+    "src/ICEServer.ts": [
+      {
+        "positions": [],
+        "classification": "behaviour",
+        "cases": ["S03-MISSING-01", "S03-EMPTY-01", "S03-PTIME-40"],
+        "effect": "ICE endpoint representation on the wire."
+      }
+    ],
+    "src/directoryRoutes.ts": [
+      {
+        "positions": ["4:1", "21:1", "26:15"],
+        "classification": "behaviour",
+        "cases": ["S02-PAGES-01", "S02-TLS-01"],
+        "effect": "HTTP and HTTPS links, HTML and invalid addresses."
+      },
+      {
+        "positions": ["31:22"],
+        "classification": "behaviour",
+        "cases": ["S02-PAGES-01", "S02-TLS-01", "S06-LIST-01", "S05-HOST-01"],
+        "effect": "Desktop directory rows and cache behaviour."
+      },
+      {
+        "positions": ["34:38", "41:38"],
+        "classification": "excluded-mobile",
+        "cases": [],
+        "effect": "Mobile-only routes."
+      }
+    ],
+    "src/https.ts": [
+      {
+        "positions": ["2:1"],
+        "classification": "behaviour",
+        "cases": ["S01-FLAGS-01", "S02-TLS-01", "S-B0-02-01"],
+        "effect": "Enabled, disabled and invalid TLS options."
+      }
+    ],
+    "src/index.ts": [
+      {
+        "positions": ["46:1", "62:22"],
+        "classification": "behaviour",
+        "cases": ["S01-START-01", "S02-TLS-01", "S07-BIND-01"],
+        "effect": "Readiness and listener identity. Startup log text is outside the wire contract."
+      },
+      {
+        "positions": ["50:34"],
+        "classification": "open",
+        "cases": [],
+        "effect": "Server close callback needs a graceful-close path. Process teardown alone does not establish this."
+      },
+      {
+        "positions": ["53:50", "54:21", "82:1"],
+        "classification": "behaviour",
+        "cases": ["S01-START-01", "S01-PROXY-01", "S05-HOST-01", "S06-LIST-01"],
+        "effect": "Health and directory counts with different membership and listing states."
+      },
+      {
+        "positions": ["68:9"],
+        "classification": "behaviour",
+        "cases": ["S02-PAGES-01"],
+        "effect": "Response headers on rendered HTML."
+      },
+      {
+        "positions": ["86:20"],
+        "classification": "behaviour",
+        "cases": ["S07-BIND-01"],
+        "effect": "Unsuccessful listener startup exits with a diagnostic."
+      }
+    ],
+    "src/interfaces/gameState.ts": [
+      {
+        "positions": [],
+        "classification": "behaviour",
+        "cases": ["S06-BOUNDS-01"],
+        "effect": "Lobby versus active phase changes."
+      }
+    ],
+    "src/interfaces/publicLobby.ts": [
+      {
+        "positions": [],
+        "classification": "behaviour",
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01"],
+        "effect": "Public participant counts, strings, phase and ID shape."
+      }
+    ],
+    "src/lobbyDirectory.ts": [
+      {
+        "positions": ["8:1", "93:1"],
+        "classification": "behaviour",
+        "cases": ["S06-BOUNDS-01"],
+        "effect": "UTF-16 text truncation, invalid counts and join availability."
+      },
+      {
+        "positions": ["17:2", "19:2", "31:2", "38:29"],
+        "classification": "behaviour",
+        "cases": ["S06-LIST-01", "S05-HOST-01"],
+        "effect": "Private subscription, snapshot and observer updates."
+      },
+      {
+        "positions": ["21:34", "24:2", "32:34"],
+        "classification": "excluded-mobile",
+        "cases": [],
+        "effect": "Mobile-only directory selection and acknowledgement."
+      },
+      {
+        "positions": ["48:4", "97:1"],
+        "classification": "behaviour",
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01"],
+        "effect": "Unknown, available, full and in-progress acknowledgements."
+      },
+      {
+        "positions": ["60:2", "68:2"],
+        "classification": "behaviour",
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S05-HOST-01"],
+        "effect": "Publication, replacement, host loss and withdrawal."
+      }
+    ],
+    "src/localRelay.ts": [
+      {
+        "positions": ["15:1", "62:1", "68:3", "70:28", "75:11", "81:3"],
+        "classification": "behaviour",
+        "cases": ["S10-SAME-01", "S10-SPLIT-01", "S-B0-03-02"],
+        "effect": "Reciprocal delivery, endpoint identity and release."
+      },
+      {
+        "positions": ["20:1"],
+        "classification": "internal-support",
+        "cases": ["S-B0-03-01", "S10-SPLIT-01"],
+        "effect": "Address eligibility is observable internally. The network result alone cannot identify its route."
+      },
+      {
+        "positions": ["25:1", "26:37", "39:1", "42:21", "50:25"],
+        "classification": "behaviour",
+        "cases": ["S10-SPLIT-01", "S-B0-03-03", "S-B0-03-04"],
+        "effect": "Worker delivery and generation changes. Saturation is exercised only in the supporting legacy tests."
+      }
+    ],
+    "src/mobileSessions.ts": [
+      {
+        "positions": ["12:1", "27:2", "29:2", "42:2", "49:2", "74:2", "96:19"],
+        "classification": "excluded-mobile",
+        "cases": [],
+        "effect": "Mobile subscriptions, routing and frame selection. Shared desktop routing remains in signalling."
+      }
+    ],
+    "src/peerConfig.ts": [
+      {
+        "positions": ["50:1", "54:1", "59:14", "68:26"],
+        "classification": "behaviour",
+        "cases": ["S03-PTIME-20", "S03-PTIME-40", "S03-REJECT-01"],
+        "effect": "Host labels, URL forms, transport, credentials and port limits."
+      },
+      {
+        "positions": ["88:1"],
+        "classification": "behaviour",
+        "cases": ["S03-PARTIAL-01", "S03-EMPTY-01", "S03-REJECT-01", "S07-POLICY-01"],
+        "effect": "Settings file parsing, defaults, packet duration and policy errors."
+      },
+      {
+        "positions": ["127:20", "127:69"],
+        "classification": "behaviour",
+        "cases": ["S03-PTIME-DEFAULT", "S03-REJECT-01"],
+        "effect": "Required TURN presence with and without a suitable endpoint."
+      }
+    ],
+    "src/protocol/events.ts": [
+      {
+        "positions": [],
+        "classification": "behaviour",
+        "cases": ["P01-WIRE-01", "P01-CROSS-01", "P02-PROBE-01", "S06-LIST-01"],
+        "effect": "Observable argument order, acknowledgement shape and protocol version."
+      }
+    ],
+    "src/protocol/mobileFrame.ts": [
+      {
+        "positions": ["66:1", "83:1", "95:1", "100:31", "107:1", "125:1"],
+        "classification": "excluded-mobile",
+        "cases": [],
+        "effect": "Mobile frame encoding and decoding."
+      }
+    ],
+    "src/protocol/peerSignal.ts": [
+      {
+        "positions": ["1:1", "16:1", "27:1"],
+        "classification": "behaviour",
+        "cases": ["P01-WIRE-01", "P01-CROSS-01", "S04-OBS-01"],
+        "effect": "Candidate, offer, answer and separate overlay routing."
+      },
+      {
+        "positions": ["44:1"],
+        "classification": "client-owned",
+        "cases": [],
+        "effect": "Client negotiation policy mirrored into the shared protocol. Server wire forwarding does not evaluate it. Verify at the desktop boundary."
+      }
+    ],
+    "src/relayBatch.ts": [
+      {
+        "positions": ["8:1", "12:2", "19:3", "22:3", "43:1"],
+        "classification": "internal-support",
+        "cases": ["S-B0-03-03", "S-B0-03-04", "S10-SPLIT-01"],
+        "effect": "Worker batching and congestion fallback require internal controls. Public observations compare an ordered burst and a payload larger than a batch."
+      }
+    ],
+    "src/relayPool.ts": [
+      {
+        "positions": ["10:1", "18:14", "22:19"],
+        "classification": "behaviour",
+        "cases": ["S07-POLICY-01", "S-B0-05-01"],
+        "effect": "Port separation and range partition. Remainder allocation has an internal check."
+      },
+      {
+        "positions": ["29:1", "33:15", "34:33", "38:13", "41:35", "51:29"],
+        "classification": "behaviour",
+        "cases": ["S07-BIND-01", "S07-LEASE-01"],
+        "effect": "Worker readiness, failed startup cleanup and listener advertisement."
+      },
+      {
+        "positions": ["60:3", "61:38", "65:5"],
+        "classification": "behaviour",
+        "cases": ["S07-LEASE-01", "P02-PROBE-01"],
+        "effect": "Socket leases across ties, disconnects, probes and room changes."
+      },
+      {
+        "positions": ["70:16", "70:34", "71:3", "72:30", "73:11", "74:17"],
+        "classification": "internal-support",
+        "cases": ["S-B0-05-02"],
+        "effect": "Worker utilisation telemetry is an internal diagnostic. Capacity still needs real load evidence."
+      }
+    ],
+    "src/relayWorker.ts": [
+      {
+        "positions": ["11:1", "28:47"],
+        "classification": "behaviour",
+        "cases": ["S07-BIND-01", "S08-ALLOCATE-01", "S10-SPLIT-01"],
+        "effect": "Listener readiness and worker UDP path."
+      }
+    ],
+    "src/signaling.ts": [
+      {
+        "positions": ["14:1", "23:22", "49:1"],
+        "classification": "behaviour",
+        "cases": ["S04-NAMESPACE-01", "S04-EIO3-01", "S04-UPGRADE-01", "S07-LEASE-01", "S03-MISSING-01"],
+        "effect": "Negotiation, startup configuration and leases."
+      },
+      {
+        "positions": ["25:38"],
+        "classification": "behaviour",
+        "cases": ["P02-PROBE-01", "S07-LEASE-01"],
+        "effect": "Single probe acknowledgement with no room or lease."
+      },
+      {
+        "positions": ["43:3", "59:2"],
+        "classification": "behaviour",
+        "cases": ["S05-HOST-01", "S05-ID-01", "S04-DISCONNECT-01"],
+        "effect": "Live lobby counts and cleanup on leave and disconnect."
+      },
+      {
+        "positions": ["68:20", "85:18", "89:23"],
+        "classification": "behaviour",
+        "cases": ["S05-HOST-01", "S05-ID-01", "S04-JOIN-01"],
+        "effect": "Identity before and after join, target checks and invalid input."
+      },
+      {
+        "positions": ["96:19"],
+        "classification": "behaviour",
+        "cases": ["S04-OBS-01", "S05-HOST-01"],
+        "effect": "Voice activity recipient identity."
+      },
+      {
+        "positions": ["102:21", "107:28"],
+        "classification": "behaviour",
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S05-HOST-01"],
+        "effect": "Host-only publication and withdrawal."
+      },
+      {
+        "positions": ["111:22", "127:13", "128:10"],
+        "classification": "behaviour",
+        "cases": ["S04-OBS-01", "P01-WIRE-01", "P01-CROSS-01", "S04-DISCONNECT-01"],
+        "effect": "Peer signals, fresh sockets, observer destinations and field filtering."
+      }
+    ],
+    "src/turnAllocations.ts": [
+      {
+        "positions": ["7:1", "14:1", "21:3", "25:3"],
+        "classification": "behaviour",
+        "cases": ["S08-ALLOCATE-01", "S08-INDEPENDENT-01", "S-B0-07-02"],
+        "effect": "Allocation lifetime and tuple reuse."
+      },
+      {
+        "positions": ["33:1", "38:50", "44:46", "51:4"],
+        "classification": "behaviour",
+        "cases": ["S08-ALLOCATE-01", "S09-CHANNEL-01", "S-B0-09-02"],
+        "effect": "Overlapping allocation requests preserve the same endpoint. An in-flight duplicate may be discarded, a retransmission may produce another identical response."
+      },
+      {
+        "positions": ["55:4"],
+        "classification": "behaviour",
+        "cases": ["S08-INDEPENDENT-01"],
+        "effect": "A one-slot allocation range returns 508 while occupied and succeeds after release."
+      },
+      {
+        "positions": ["59:4"],
+        "classification": "open",
+        "cases": [],
+        "effect": "The downstream allocator discard callback needs a reachability decision. Pending duplicate disposal uses a different call site."
+      }
+    ],
+    "src/turnChannels.ts": [
+      {
+        "positions": ["9:1", "24:38", "34:1", "69:1", "71:41", "74:19"],
+        "classification": "behaviour",
+        "cases": ["S09-CHANNEL-01", "S09-RETURN-01", "S10-SAME-01", "S10-SPLIT-01"],
+        "effect": "Binding, rejection, renewal and retirement."
+      },
+      {
+        "positions": ["43:18"],
+        "classification": "open",
+        "cases": [],
+        "effect": "Send errors lack an independent observable failure fixture."
+      },
+      {
+        "positions": ["46:46"],
+        "classification": "behaviour",
+        "cases": ["S10-SAME-01", "S10-SPLIT-01", "S-B0-08-01"],
+        "effect": "Local reciprocal delivery with separate channel numbers."
+      },
+      {
+        "positions": ["59:27"],
+        "classification": "internal-support",
+        "cases": ["S-B0-08-03"],
+        "effect": "The ten-minute deadline has only a controlled internal check."
+      }
+    ],
+    "src/turnDatagrams.ts": [
+      {
+        "positions": ["22:1", "26:1", "32:1", "44:1", "47:21", "47:34"],
+        "classification": "behaviour",
+        "cases": ["S09-CHANNEL-01", "S10-SAME-01", "S10-SPLIT-01", "S-B0-08-06"],
+        "effect": "Endpoint checks, padding and direct or worker forwarding."
+      },
+      {
+        "positions": ["38:1", "39:9"],
+        "classification": "open",
+        "cases": [],
+        "effect": "Send error reporting lacks a deterministic fault fixture."
+      },
+      {
+        "positions": ["67:1", "70:34", "70:50"],
+        "classification": "behaviour",
+        "cases": ["S09-RETURN-01", "S09-CHANNEL-01", "S-B0-08-05"],
+        "effect": "Return channel and ordinary UDP forwarding."
+      }
+    ],
+    "src/voiceLobby.ts": [
+      {
+        "positions": ["10:2", "18:2", "21:2", "28:2", "34:2", "46:2"],
+        "classification": "behaviour",
+        "cases": ["S05-ID-01", "S04-DISCONNECT-01"],
+        "effect": "Identity, rejoin, room counts and rosters."
+      },
+      {
+        "positions": ["24:2", "54:2", "62:2", "73:2"],
+        "classification": "behaviour",
+        "cases": ["S05-HOST-01", "S06-LIST-01", "S04-DISCONNECT-01"],
+        "effect": "Claims, host departure and publication rights."
+      }
+    ],
+    "src/voiceSocket.ts": [
+      {
+        "positions": [],
+        "classification": "behaviour",
+        "cases": ["P01-WIRE-01", "S05-ID-01", "S06-LIST-01"],
+        "effect": "Shared Socket.IO event types and acknowledgement ordering."
+      }
+    ]
+  }
+}

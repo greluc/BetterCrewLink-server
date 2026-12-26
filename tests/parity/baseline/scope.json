@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "component": "BCL-Server",
+  "source": "8c7972053a05ab43c7146dc9c0687e6f5c82d541",
+  "targets": [
+    "linux-amd64",
+    "linux-arm64"
+  ],
+  "planSha256": {
+    "RUST-PORTIERUNG.md": "9c899cc3fdebc32ed7d5a418cae7aba4a2812f08f57997d4bfa752a1e7bc2a83",
+    "RUST-TESTMATRIX.md": "58fb94a00314483d1b187f9fecb820f9841ac887bb5f2319199566b1b0ca957a"
+  },
+  "inventorySha256": "8700294f05f551ea79f8d9058d09cf654f91a29e4e0fd5736b6d25fd76c32dab",
+  "portScope": "desktop-server-offsets",
+  "testCatalogueApproved": false,
+  "sourceCounts": {
+    "files": 22,
+    "functions": 144,
+    "suites": 9,
+    "passed": 40
+  },
+  "areas": {
+    "P01": {
+      "area": "contract",
+      "outcomes": [
+        "Event names, shapes, argument order and acknowledgements",
+        "Invalid and optional fields",
+        "Recipient identity and ordering"
+      ]
+    },
+    "P02": {
+      "area": "probe",
+      "outcomes": [
+        "Version negotiation and timeouts",
+        "Cancellation and late response",
+        "No room membership or relay allocation"
+      ]
+    },
+    "S01": {
+      "area": "process",
+      "outcomes": [
+        "Start, stop, restart and configuration",
+        "HTTPS, health and proxy behaviour",
+        "Container and listener cleanup"
+      ]
+    },
+    "S02": {
+      "area": "http",
+      "outcomes": [
+        "Status, HTML, static content and missing routes",
+        "Headers and public links",
+        "HTTP and HTTPS listing responses"
+      ]
+    },
+    "S03": {
+      "area": "policy",
+      "outcomes": [
+        "Default, empty, local and mandatory endpoints",
+        "Malformed configuration and timing",
+        "Failure without a usable relay"
+      ]
+    },
+    "S04": {
+      "area": "signalling",
+      "outcomes": [
+        "Transports, namespaces and upgrade",
+        "Offer, answer, candidates and acknowledgements",
+        "Disconnect, reconnect and invalid input"
+      ]
+    },
+    "S05": {
+      "area": "room",
+      "outcomes": [
+        "Join, identity, leave and rejoin",
+        "Host loss and replacement",
+        "Overlapping player IDs, late events and recipients"
+      ]
+    },
+    "S06": {
+      "area": "directory",
+      "outcomes": [
+        "Publish, update, refresh and remove",
+        "Ownership, validation and filtering",
+        "Room isolation and observer cleanup"
+      ]
+    },
+    "S07": {
+      "area": "pool",
+      "outcomes": [
+        "Listener startup and partial failure",
+        "Independent leases, reuse and exhaustion",
+        "Shutdown and worker recovery"
+      ]
+    },
+    "S08": {
+      "area": "allocation",
+      "outcomes": [
+        "Valid allocation through a standalone client",
+        "Refresh, expiry and cancellation",
+        "Independent lifetime and resource limits"
+      ]
+    },
+    "S09": {
+      "area": "channels",
+      "outcomes": [
+        "Channel binding, refresh and expiry",
+        "Correct recipients and peer lifecycle",
+        "Invalid messages, overlapping IDs and isolation"
+      ]
+    },
+    "S10": {
+      "area": "forwarding",
+      "outcomes": [
+        "Local versus network delivery",
+        "Ambiguous peers and fallback",
+        "Ordering, load, loss and cleanup"
+      ]
+    },
+    "I01": {
+      "area": "system",
+      "outcomes": [
+        "Direct and forced TURN, interruption and handover",
+        "Two and four full rooms at both packet durations",
+        "Real speech, separate hosts and native platforms"
+      ]
+    }
+  },
+  "buildInputs": {
+    "Dockerfile": "fc07e916f7de138446b611d827b71bf369edd98b",
+    "package.json": "1bb966bea4736e24fa59708c55edc420ae67e0ef",
+    "tsconfig.json": "72418813320c0f93b3841dfefaae0396dd74e3ae",
+    "tsconfig.protocol.json": "6db144bb0d2c52059fc48c67e7105804cdc73c33",
+    "yarn.lock": "a7beca37d02860849057f0fcda30f9ab0a2a0f1b"
+  }
+}

@@ -1,0 +1,473 @@
+[
+  {
+    "file": "src/ICEServer.ts",
+    "blob": "b501b36846aa4f42e4462ac5638f8318b71af024",
+    "areas": [
+      "S03"
+    ],
+    "review": "pending",
+    "contracts": {
+      "ICEServer": [
+        "urls",
+        "username",
+        "credential"
+      ]
+    }
+  },
+  {
+    "file": "src/directoryRoutes.ts",
+    "blob": "834f69ef85c409786ec0cf0b5891ddc982006cb5",
+    "areas": [
+      "S02",
+      "S06"
+    ],
+    "review": "pending",
+    "functions": [
+      "4:1 links",
+      "21:1 registerDirectoryRoutes",
+      "26:15 app.get('/')",
+      "31:22 app.get('/lobbies')",
+      "34:38 <anonymous>",
+      "41:38 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/https.ts",
+    "blob": "b7a83efe9c547bdecfd42e0454829d726054c437",
+    "areas": [
+      "S01"
+    ],
+    "review": "pending",
+    "functions": [
+      "2:1 parseHttps"
+    ]
+  },
+  {
+    "file": "src/index.ts",
+    "blob": "f5b2e8413ff1df8a4312adf38fc402421381ee36",
+    "areas": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S07"
+    ],
+    "review": "pending",
+    "functions": [
+      "46:1 start",
+      "50:34 server.once('close')",
+      "53:50 <anonymous>",
+      "54:21 app.get('/health')",
+      "62:22 <anonymous>",
+      "68:9 <anonymous>",
+      "82:1 counts",
+      "86:20 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/interfaces/gameState.ts",
+    "blob": "f8976270a5b51e7279baedbfac9c844604dcf070",
+    "areas": [
+      "S06"
+    ],
+    "review": "pending"
+  },
+  {
+    "file": "src/interfaces/publicLobby.ts",
+    "blob": "1eea1415cf29023d28981383f42f3a7fe95c5126",
+    "areas": [
+      "S06"
+    ],
+    "review": "pending",
+    "contracts": {
+      "PublicLobby": [
+        "id",
+        "title",
+        "host",
+        "current_players",
+        "max_players",
+        "language",
+        "mods",
+        "isPublic",
+        "mobileHost",
+        "isPublic2",
+        "server",
+        "gameState",
+        "stateTime"
+      ]
+    }
+  },
+  {
+    "file": "src/lobbyDirectory.ts",
+    "blob": "4427c0f8466a327538d4f15f4f8a0422c7b4b848",
+    "areas": [
+      "S06"
+    ],
+    "review": "pending",
+    "functions": [
+      "8:1 text",
+      "17:2 LobbyDirectory.constructor",
+      "19:2 LobbyDirectory.list",
+      "21:34 <anonymous>",
+      "24:2 LobbyDirectory.mobileCode",
+      "31:2 LobbyDirectory.attach",
+      "32:34 socket.on('join_mobile_lobby')",
+      "38:29 socket.on('lobbybrowser')",
+      "48:4 socket.on('join_lobby')",
+      "60:2 LobbyDirectory.remove",
+      "68:2 LobbyDirectory.publish",
+      "93:1 playerCount",
+      "97:1 canJoin"
+    ]
+  },
+  {
+    "file": "src/localRelay.ts",
+    "blob": "3df7774287bda4234185134fa381d3f1cb8e8ae1",
+    "areas": [
+      "S10",
+      "S09"
+    ],
+    "review": "pending",
+    "functions": [
+      "15:1 routeKey",
+      "20:1 canRouteLocally",
+      "25:1 linkWorkers",
+      "26:37 <anonymous>",
+      "39:1 attach",
+      "42:21 port.on('message')",
+      "50:25 <anonymous>",
+      "62:1 createLocalRoutes",
+      "68:3 bind",
+      "70:28 <anonymous>",
+      "75:11 <anonymous>",
+      "81:3 send"
+    ]
+  },
+  {
+    "file": "src/mobileSessions.ts",
+    "blob": "7a43c6b7a54fb4c8ed996c1fb60344d0ad29a6a4",
+    "areas": [],
+    "review": "excluded-mobile",
+    "functions": [
+      "12:1 normalizedName",
+      "27:2 MobileSessions.constructor",
+      "29:2 MobileSessions.subscribe",
+      "42:2 MobileSessions.unsubscribe",
+      "49:2 MobileSessions.request",
+      "74:2 MobileSessions.publish",
+      "96:19 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/peerConfig.ts",
+    "blob": "f742a257fc1cfacf83a70f3f3cba677e1abbed61",
+    "areas": [
+      "S03"
+    ],
+    "review": "pending",
+    "functions": [
+      "50:1 validPort",
+      "54:1 validServer",
+      "59:14 <anonymous>",
+      "68:26 <anonymous>",
+      "88:1 parsePeerConfig",
+      "127:20 <anonymous>",
+      "127:69 <anonymous>"
+    ],
+    "contracts": {
+      "IntegratedRelaySettings": [
+        "enabled",
+        "listeningIps",
+        "relayIps",
+        "externalIps",
+        "minPort",
+        "maxPort",
+        "listeningPort",
+        "additionalListeningPorts",
+        "debugLevel",
+        "defaultUsername",
+        "defaultPassword"
+      ],
+      "PeerConfig": [
+        "integratedRelay"
+      ]
+    }
+  },
+  {
+    "file": "src/protocol/events.ts",
+    "blob": "9953e0f356f52673911a8acad075bc6fa4b03a4e",
+    "areas": [
+      "P01",
+      "P02",
+      "S04",
+      "S05",
+      "S06"
+    ],
+    "review": "pending",
+    "contracts": {
+      "Client": [
+        "playerId",
+        "clientId"
+      ],
+      "Listing": [
+        "id",
+        "title",
+        "host",
+        "current_players",
+        "max_players",
+        "language",
+        "mods",
+        "isPublic",
+        "mobileHost",
+        "isPublic2",
+        "server",
+        "gameState",
+        "stateTime"
+      ],
+      "PeerConfig": [
+        "relayPacketTimeMs",
+        "forceRelayOnly",
+        "iceServers"
+      ],
+      "IncomingSignal": [
+        "from",
+        "client",
+        "data"
+      ],
+      "VoiceCapabilities": [
+        "signaling",
+        "mobileFrame"
+      ],
+      "ClientEvents": [
+        "voice_capabilities",
+        "join",
+        "leave",
+        "id",
+        "signal",
+        "setHost",
+        "VAD",
+        "lobby",
+        "remove_lobby",
+        "lobbybrowser",
+        "join_lobby",
+        "join_mobile_lobby",
+        "gameinfo"
+      ],
+      "ServerEvents": [
+        "error",
+        "clientPeerConfig",
+        "setClients",
+        "setClient",
+        "setHost",
+        "join",
+        "signal",
+        "VAD",
+        "new_lobbies",
+        "update_lobby",
+        "remove_lobby"
+      ]
+    }
+  },
+  {
+    "file": "src/protocol/mobileFrame.ts",
+    "blob": "d0bdda28b75acc8fe2792741cd0f3a2842e194e9",
+    "areas": [],
+    "review": "excluded-mobile",
+    "functions": [
+      "66:1 select",
+      "83:1 selectLobbySettings",
+      "95:1 encodeMobileFrame",
+      "100:31 <anonymous>",
+      "107:1 playable",
+      "125:1 decodeMobileFrame"
+    ]
+  },
+  {
+    "file": "src/protocol/peerSignal.ts",
+    "blob": "5aaf344e06527f2055498662785e504ff3562526",
+    "areas": [
+      "P01"
+    ],
+    "review": "pending",
+    "functions": [
+      "1:1 record",
+      "16:1 isCandidate",
+      "27:1 isPeerSignal",
+      "44:1 acceptsSignal"
+    ]
+  },
+  {
+    "file": "src/relayBatch.ts",
+    "blob": "6f6638f7bd24f0d496ec8b33d2c57f872712d1de",
+    "areas": [
+      "S10"
+    ],
+    "review": "pending",
+    "functions": [
+      "8:1 createBatchSender",
+      "12:2 flush",
+      "19:3 acknowledge",
+      "22:3 send",
+      "43:1 deliverBatch"
+    ]
+  },
+  {
+    "file": "src/relayPool.ts",
+    "blob": "4d0eaa88c0c0b72965c354764551a8d6ae33eb5f",
+    "areas": [
+      "S07"
+    ],
+    "review": "pending",
+    "functions": [
+      "10:1 planRelays",
+      "18:14 <anonymous>",
+      "22:19 <anonymous>",
+      "29:1 startRelayPool",
+      "33:15 stop",
+      "34:33 <anonymous>",
+      "38:13 <anonymous>",
+      "41:35 <anonymous>",
+      "51:29 <anonymous>",
+      "60:3 acquire",
+      "61:38 <anonymous>",
+      "65:5 release",
+      "70:16 utilization",
+      "70:34 <anonymous>",
+      "71:3 sampleWorkers",
+      "72:30 <anonymous>",
+      "73:11 <anonymous>",
+      "74:17 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/relayWorker.ts",
+    "blob": "84448fdfc0b454b68ebc235d221a0a769505e54f",
+    "areas": [
+      "S07"
+    ],
+    "review": "pending",
+    "functions": [
+      "11:1 start",
+      "28:47 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/signaling.ts",
+    "blob": "2b8e458636b8b12a0c7698c4e10d395d7eb7f0f6",
+    "areas": [
+      "S04",
+      "P01",
+      "P02",
+      "S05",
+      "S06",
+      "S07",
+      "D20"
+    ],
+    "review": "pending",
+    "functions": [
+      "14:1 createSignalingServer",
+      "23:22 io.on('connection')",
+      "25:38 socket.once('voice_capabilities')",
+      "43:3 lobbyCount",
+      "49:1 attachVoice",
+      "59:2 leave",
+      "68:20 socket.on('join')",
+      "85:18 socket.on('id')",
+      "89:23 socket.on('setHost')",
+      "96:19 socket.on('VAD')",
+      "102:21 socket.on('lobby')",
+      "107:28 socket.on('remove_lobby')",
+      "111:22 socket.on('signal')",
+      "127:13 <anonymous>",
+      "128:10 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/turnAllocations.ts",
+    "blob": "a277db50afe72580d37ea682a482a77063cee7ab",
+    "areas": [
+      "S08"
+    ],
+    "review": "pending",
+    "functions": [
+      "7:1 release",
+      "14:1 manageAllocations",
+      "21:3 set",
+      "25:3 deleteProperty",
+      "33:1 guardAllocateRequests",
+      "38:50 server.off('allocate', allocate).on('allocate')",
+      "44:46 update",
+      "51:4 resolve",
+      "55:4 reject",
+      "59:4 discard"
+    ]
+  },
+  {
+    "file": "src/turnChannels.ts",
+    "blob": "55843e9be45ff817015b5118e58f95228810c243",
+    "areas": [
+      "S09"
+    ],
+    "review": "pending",
+    "functions": [
+      "9:1 openSession",
+      "24:38 allocation.sockets[0].once('close')",
+      "34:1 bindChannel",
+      "43:18 onSend",
+      "46:46 local.bind(relay.port)",
+      "59:27 <anonymous>",
+      "69:1 manageChannels",
+      "71:41 server.prependListener('channel_bind')",
+      "74:19 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/turnDatagrams.ts",
+    "blob": "b286e9beb55e372095b6076122068abcd64dc1da",
+    "areas": [
+      "S09"
+    ],
+    "review": "pending",
+    "functions": [
+      "22:1 endpoint",
+      "26:1 source",
+      "32:1 dispatch",
+      "38:1 reportSendError",
+      "39:9 <anonymous>",
+      "44:1 listen",
+      "47:21 <anonymous>",
+      "47:34 <anonymous>",
+      "67:1 routePeer",
+      "70:34 <anonymous>",
+      "70:50 <anonymous>"
+    ]
+  },
+  {
+    "file": "src/voiceLobby.ts",
+    "blob": "f7d9ef5e8b16a0dc2825f7e4344725530223c53e",
+    "areas": [
+      "S05"
+    ],
+    "review": "pending",
+    "functions": [
+      "10:2 VoiceLobby.constructor",
+      "18:2 VoiceLobby.size",
+      "21:2 VoiceLobby.getClient",
+      "24:2 VoiceLobby.isHost",
+      "28:2 VoiceLobby.roster",
+      "34:2 VoiceLobby.join",
+      "46:2 VoiceLobby.update",
+      "54:2 VoiceLobby.claim",
+      "62:2 VoiceLobby.leave",
+      "73:2 VoiceLobby.canPublish"
+    ]
+  },
+  {
+    "file": "src/voiceSocket.ts",
+    "blob": "008b4658aead44cc4dfaed5cf135154889a6c4bf",
+    "areas": [
+      "S04"
+    ],
+    "review": "pending"
+  }
+]

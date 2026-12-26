@@ -1,0 +1,291 @@
+[
+  {
+    "file": "tests/directoryRoutes.test.cjs",
+    "blob": "b7b8175352f0caeadbb5edf4a8b7449cf92541f9",
+    "areas": [
+      "S02",
+      "S06"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-01-01",
+        "title": "the mobile page checks availability again before displaying a game code",
+        "scope": "excluded-mobile"
+      },
+      {
+        "id": "S-B0-01-02",
+        "title": "server links preserve TLS and ports without accepting credentials or URL paths",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/https.test.cjs",
+    "blob": "a5a75b980a2a24a0c8f8d0ddcf43313584c828c7",
+    "areas": [
+      "S01"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-02-01",
+        "title": "TLS configuration distinguishes explicit false from enabled and invalid flags",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/localRelay.test.cjs",
+    "blob": "3e49ae15137684586dfaac5ebd056d910bdb4ec3",
+    "areas": [
+      "S10",
+      "S09"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-03-01",
+        "title": "only unambiguous relay addresses use internal port routes",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-03-02",
+        "title": "local delivery needs reciprocal endpoints and stops on unbind",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-03-03",
+        "title": "a saturated worker link falls back to UDP until the receiver catches up",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-03-04",
+        "title": "workers deliver only to current bindings and retain packet boundaries",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/peerConfig.test.cjs",
+    "blob": "7fcb80f780ce35f07d90f3a98ee193a3dc230c17",
+    "areas": [
+      "S03"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-04-01",
+        "title": "the example starts without a shared relay password",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-04-02",
+        "title": "partial ICE settings retain relay defaults and accept explicit local-only networks",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-04-03",
+        "title": "accepts custom TURN networks and a configured built-in relay",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-04-04",
+        "title": "only accepts supported packet times for mandatory relay traffic",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-04-05",
+        "title": "rejects conflicting TURN listeners and insufficient allocation ranges",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-04-06",
+        "title": "rejects unusable policies without printing the configuration",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/relayPool.test.cjs",
+    "blob": "d67707e4b9df8fd41f8626fa81949e57914328d9",
+    "areas": [
+      "S07"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-05-01",
+        "title": "relay ranges cover all allocation ports exactly once, including remainders",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-05-02",
+        "title": "TURN waits for every listener, rolls back a partial bind and releases all ports",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/signaling.test.cjs",
+    "blob": "c9878fa5566a43e1d7bd2336f2518dcc5fe29258",
+    "areas": [
+      "S04",
+      "P01",
+      "P02",
+      "S05",
+      "S06",
+      "S07",
+      "D20"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-06-01",
+        "title": "sends the relay packet time with a leased TURN endpoint",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-02",
+        "title": "a compatibility check does not acquire TURN or participate in a lobby",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-03",
+        "title": "a relay assignment lasts through lobby changes and ends on socket disconnect",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-04",
+        "title": "15 players negotiate with matching identities and remove departed peers",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-05",
+        "title": "three full lobbies isolate overlapping IDs, host changes, voice activity and mobile state",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-06",
+        "title": "mobile discovery includes only opted-in public hosts and withdraws access immediately",
+        "scope": "excluded-mobile"
+      },
+      {
+        "id": "S-B0-06-07",
+        "title": "late host, public listing, meeting and disconnect produce one consistent view",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-08",
+        "title": "leaving a numeric local room is idempotent and isolates the next lobby",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-09",
+        "title": "a mobile client can request a host and retain updates after joining voice",
+        "scope": "excluded-mobile"
+      },
+      {
+        "id": "S-B0-06-10",
+        "title": "mobile migration drops stale senders, invalid subscriptions and malformed versions",
+        "scope": "excluded-mobile"
+      },
+      {
+        "id": "S-B0-06-11",
+        "title": "a mobile frame reaches 15 selected listeners without sending extra fields",
+        "scope": "excluded-mobile"
+      },
+      {
+        "id": "S-B0-06-12",
+        "title": "legacy join without a preceding id and optional mobile signaling remain usable",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-13",
+        "title": "identity changes and repeated joins update one peer without renegotiating",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-14",
+        "title": "server drops stale offers across rooms and preserves room-scoped OBS updates",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-06-15",
+        "title": "host migration withdraws the old listing and a browser refresh stays local",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/turnAllocations.test.cjs",
+    "blob": "c17d69818912a361951ac0342d6166c02bfaa4d5",
+    "areas": [
+      "S08"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-07-01",
+        "title": "releasing a TURN allocation closes its port without closing the listener or another peer",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-07-02",
+        "title": "reusing a TURN tuple cancels the previous expiry without removing the new allocation",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/turnChannels.test.cjs",
+    "blob": "520cc80168ee7438f0797cc3f35b95e39844f2c3",
+    "areas": [
+      "S09"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-08-01",
+        "title": "reciprocal local channels rewrite the header, strip padding and check both permissions",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-08-02",
+        "title": "TURN authenticates successful channel binds and keeps rejected channels unbound",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-08-03",
+        "title": "refreshing a TURN channel extends only its own ten-minute lifetime",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-08-04",
+        "title": "bound audio in both directions skips the control parser and keeps peer data intact",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-08-05",
+        "title": "TURN still dispatches control traffic and peers without channels to the original handlers",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-08-06",
+        "title": "TURN forwards only bound UDP channel payloads from the matching endpoint without padding",
+        "scope": "review"
+      }
+    ]
+  },
+  {
+    "file": "tests/turnRequests.test.cjs",
+    "blob": "bca642678bd257a49930b1a9a199eb97366cd060",
+    "areas": [
+      "S08"
+    ],
+    "cases": [
+      {
+        "id": "S-B0-09-01",
+        "title": "repeated TURN Allocate requests preserve the relayed port, lifetime and peer permissions",
+        "scope": "review"
+      },
+      {
+        "id": "S-B0-09-02",
+        "title": "overlapping TURN requests bind only once and a released tuple can be allocated again",
+        "scope": "review"
+      }
+    ]
+  }
+]

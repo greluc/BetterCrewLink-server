@@ -1,0 +1,54 @@
+{
+  "tests/parity/config.test.cjs": [
+    "S03-MISSING-01",
+    "S03-PARTIAL-01",
+    "S03-EMPTY-01",
+    "S03-PTIME-DEFAULT",
+    "S03-PTIME-20",
+    "S03-PTIME-40",
+    "S03-REJECT-01"
+  ],
+  "tests/parity/directory.test.cjs": [
+    "S06-LIST-01",
+    "S06-BOUNDS-01"
+  ],
+  "tests/parity/host.test.cjs": [
+    "S05-HOST-01"
+  ],
+  "tests/parity/identity.test.cjs": [
+    "S05-ID-01",
+    "S04-DISCONNECT-01"
+  ],
+  "tests/parity/relay.test.cjs": [
+    "S07-LEASE-01",
+    "S07-BIND-01",
+    "S07-POLICY-01"
+  ],
+  "tests/parity/startup.test.cjs": [
+    "S01-START-01",
+    "S01-FLAGS-01",
+    "S01-PROXY-01",
+    "S02-PAGES-01"
+  ],
+  "tests/parity/tls.cjs": [
+    "S02-TLS-01"
+  ],
+  "tests/parity/turn.test.cjs": [
+    "S08-ALLOCATE-01",
+    "S09-CHANNEL-01",
+    "S10-SAME-01",
+    "S10-SPLIT-01",
+    "S08-INDEPENDENT-01",
+    "S09-RETURN-01"
+  ],
+  "tests/parity/wire.test.cjs": [
+    "P01-WIRE-01",
+    "S04-OBS-01",
+    "S04-UPGRADE-01",
+    "S04-JOIN-01",
+    "P02-PROBE-01",
+    "S04-NAMESPACE-01",
+    "S04-EIO3-01",
+    "P01-CROSS-01"
+  ]
+}

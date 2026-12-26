@@ -1,0 +1,115 @@
+# Server reference tests
+
+Use [the reference scope](baseline/scope.json) and the [source map](source-map.json)
+together. Each case name starts with a permanent ID. The case body specifies the input,
+ordered actions and expected results. The [legacy inventory](baseline/legacy.json) tracks
+the original tests separately. The shared desktop runner reconciles the complete expected
+set with test results.
+
+## Run locally
+
+Use a clean checkout of the BCL server test branch with the pinned dependencies and Node 26.
+Use an isolated temporary directory on the test host. Set `TEMP` and `TMP` to that directory
+on Windows or `TMPDIR` on Linux. On the owner's PC use the agent's assigned scratch directory.
+Avoid parallel load simulations while collecting timing measurements.
+
+```powershell
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $true
+node node_modules/typescript/bin/tsc -p tsconfig.protocol.json
+node node_modules/typescript/bin/tsc
+node --test
+node --test tests/parity/tls.cjs
+```
+
+The standard command discovers 40 legacy tests and 33 reference cases. The separate
+**S02-TLS-01** command is required for complete server results. It requires the OpenSSL
+CLI. On Windows the default is the Git for Windows executable under Program Files.
+On Linux it uses `openssl` from PATH. Set `BCL_PARITY_OPENSSL` to override the executable.
+OpenSSL creates a one-day loopback certificate inside the disposable test directory.
+The client trusts only that fixture for the HTTPS requests. The offline Docker build
+runs the standard suite. A build passing on a slim image alone cannot close TLS acceptance.
+
+For a diagnostic view of the compiled application run
+`node --test --experimental-test-coverage --test-coverage-include="dist/**/*.js" --test-coverage-include-all`.
+This captures in-process legacy coverage. Server copies run in isolated child processes and
+are outside this path filter. Treat aggregate coverage as complementary to case results.
+The legacy suite also exercises paths outside the port scope. Keep them out of parity totals.
+
+## Public observations
+
+| Case family | Fixture and independent expectation |
+| --- | --- |
+| S01 | Start with an empty ICE list. Compare environment and file precedence, occupied port, restart, flag errors, missing certificate, proxy handling and health. |
+| S02 | Fetch HTTP pages, links, CSS, headers, listings and a missing route. Repeat the TLS subset with a verified certificate. |
+| S03 | Compare the first configuration frame against explicit expected policy and endpoint fields. Cover defaults, empty lists, YAML errors, URL bounds and mandatory relay packet durations. |
+| S04 | Open native polling and WebSocket connections, observe the upgrade, legacy polling handshake, namespace rejection, room-local voice activity, OBS filtering and new socket identity on return. |
+| S05 | Check rosters before and after ownership and identity changes. The host case compares six clients, two overlapping rooms and a public listing. It must reject an injected stale listing and an extra delivery in the other room. |
+| S06 | Compare publication, update, suppression, retraction, ID reuse rules and exact acknowledgements. Preserve UTF-16 limits and phase timestamps across updates. |
+| S07 | Start real relay workers on ephemeral loopback listeners. Observe balanced leases, partial startup failure, port reuse and configuration rejection. |
+| S08 | Use independent UDP endpoints to allocate, retransmit, renew, expire and release. A held allocation port forces a 508 response. Releasing it must permit a new allocation. |
+| S09 | Bind a peer, reject conflicting assignments, renew the binding and verify exact payloads with and without padding in both directions. Check both the intended recipient and an unrelated socket. |
+| S10 | Send reciprocal traffic through one and two listeners. Compare the peer channel number, bytes, 72 ordered payloads, a 4,097-byte payload and silence after release. |
+| P01 | Check early candidates, offer collisions, optional identifiers, duplicates and a delayed answer. Verify forwarding independently from the desktop decision to accept an answer. |
+| P02 | Probe once, expect no peer configuration, no membership and no effect on listener assignment. The desktop owns the timeout and cancellation tests. |
+
+[The process adapter](lib/server.cjs) starts the compiled entry point with a fresh
+configuration, empty environment except for fixture settings, and isolated copies of the
+application, templates and styles. [The preload](lib/loopback.cjs) constrains the otherwise
+unspecified TCP bind address to IPv4 loopback and reports the bound port over IPC.
+Readiness requires a real HTTP response. Stopping a fixture terminates the child and removes
+the directory. This does not exercise a graceful in-process close or public interface binding.
+
+To replay **S05-HOST-01** against an independently started process, set `BCL_PARITY_HOST_URL`
+to a dedicated origin of the form `http://127.0.0.1:PORT` without a trailing slash and run
+`node --test tests/parity/host.test.cjs`. Start with zero connections, no rooms, no previous
+listings, empty ICE servers and no relay requirement. The caller owns process teardown in
+this mode. Clear the variable before regular runs. All other cases provision fresh targets.
+
+[The Socket.IO driver](lib/session.cjs) assigns each role its real socket ID, preserving
+changes across reconnects. A negative directory lookup serves as an ordering barrier.
+The driver waits for the sender acknowledgement and then checks each recipient independently.
+It compares complete event sequences, including argument boundaries and unexpected recipients.
+No cross-socket delivery order is assumed. The late-event window is 100 ms. The transport cases
+observe the [Engine.IO protocol](https://socket.io/docs/v4/engine-io-protocol/) and
+[Socket.IO protocol](https://socket.io/docs/v4/socket-io-protocol/).
+
+[The UDP fixture](lib/turn.cjs) uses loopback only and the synthetic account defined in
+[the relay settings](lib/relay.cjs). Its [packet encoding](lib/stun.cjs) follows
+[STUN](https://www.rfc-editor.org/rfc/rfc8489.html) and
+[TURN](https://www.rfc-editor.org/rfc/rfc8656.html) for the subset used here.
+Two requests may overlap. The server may discard an in-flight duplicate or return another
+success. All replies must identify the same allocation. After renewal to one second the
+fixture leaves 250 ms scheduling margin before reallocating. For silence checks the
+observation window is 100 ms. Set user-facing audio budgets separately from these local test bounds.
+
+## Source decisions and outstanding evidence
+
+The source map keys are pinned paths. Positions are one-based line and column pairs
+from [the source inventory](baseline/sources.json). Rows with empty position arrays describe
+interface-only files. Each of the 144 function positions has one proposed disposition.
+Case links describe an observable effect or a supporting test. They do not prove execution
+of every branch.
+
+- **107 behaviour positions** have candidate public observations.
+- **13 internal-support positions** require review of worker selection, batching,
+  timing or diagnostic controls alongside the observable outcomes.
+- **18 excluded-mobile positions** are outside the desktop/server port.
+- **One client-owned position** mirrors desktop negotiation policy. Check it in the desktop suite.
+- **Five open positions** require a graceful-close test, allocator discard reachability
+  analysis and a controlled way to observe send errors.
+
+The shared load scenarios, real voice output and measurements on independent machines
+remain separate. Additional evidence is needed for container lifecycle and networking,
+native Linux AMD64 and ARM64, per-case branch and function coverage, independent review,
+sustained load, link saturation, the ten-minute channel deadline and failure recovery.
+A reference run alone cannot close B2.
+
+## Native comparison
+
+The [reference workflow](../../.github/workflows/reference.yml) verifies the native
+architecture and runs the HTTP, TLS, Socket.IO and TURN checks on each Linux runner.
+The [reporter](verify.mjs) checks the expected legacy titles and the
+[additional IDs](baseline/additional.json). A missing or duplicate test fails the job.
+The image smoke check runs without published ports. The report records test execution
+and the image ID separately. The two jobs do not publish an image or approve a release.
