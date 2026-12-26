@@ -24,7 +24,7 @@ node --test
 node --test tests/parity/tls.cjs
 ```
 
-The standard command discovers 40 legacy tests and 37 reference cases. The separate
+The standard command discovers 40 legacy tests and 39 reference cases. The separate
 **S02-TLS-01** command is required for complete server results. It requires the OpenSSL
 CLI. On Windows the default is the Git for Windows executable under Program Files.
 On Linux it uses `openssl` from PATH. Set `BCL_PARITY_OPENSSL` to override the executable.
@@ -95,6 +95,17 @@ success. All replies must identify the same allocation. After renewal to one sec
 fixture leaves 250 ms scheduling margin before reallocating. For silence checks the
 observation window is 100 ms. Set user-facing audio budgets separately from these local test bounds.
 
+## Local configuration checks
+
+The [configuration suite](config.test.cjs) includes two cases that never start a server.
+**S03-LEVEL-01** checks the default and all eight accepted log levels with the relay
+enabled and disabled. Invalid values must produce the log level error.
+**S03-ADDRESS-01** distinguishes the settings parser from local routing. The parser
+preserves address strings, lists and per-listener mappings, including malformed values.
+The routing decision uses a single concrete IPv4 relay address or falls back to the
+listening addresses when the relay list is empty. The cases neither bind addresses
+nor establish that a TURN deployment can use them.
+
 ## Isolated adapter observations
 
 The [adapter suite](adapters.test.cjs) supplements the wire tests. These three cases
@@ -139,7 +150,7 @@ A reference run alone cannot close B2.
 The [reference workflow](../../.github/workflows/reference.yml) verifies the native
 architecture and runs the HTTP, TLS, Socket.IO and TURN checks on each Linux runner.
 The [input lock](../../reference/b0.json) covers the test files and inputs. The workflow
-checks all 78 case results against it and runs four separate evidence controls.
+checks all 80 case results against it and runs four separate evidence controls.
 The [reporter](verify.mjs) checks the expected legacy titles and the
 [additional IDs](baseline/additional.json). A missing or duplicate test fails the job.
 The image smoke check runs without published ports. The report records test execution

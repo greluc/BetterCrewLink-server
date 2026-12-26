@@ -129,8 +129,8 @@
       {
         "positions": ["20:1"],
         "classification": "internal-support",
-        "cases": ["S-B0-03-01", "S10-SPLIT-01"],
-        "effect": "Address eligibility is observable internally. The network result alone cannot identify its route."
+        "cases": ["S-B0-03-01", "S10-SPLIT-01", "S03-ADDRESS-01"],
+        "effect": "One concrete IPv4 relay address permits local routing. An empty list falls back to the listening addresses. This decision alone cannot establish packet delivery."
       },
       {
         "positions": ["25:1", "26:37", "39:1", "42:21", "50:25"],
@@ -157,8 +157,8 @@
       {
         "positions": ["88:1"],
         "classification": "behaviour",
-        "cases": ["S03-PARTIAL-01", "S03-EMPTY-01", "S03-REJECT-01", "S07-POLICY-01"],
-        "effect": "Settings file parsing, defaults, packet duration and policy errors."
+        "cases": ["S03-PARTIAL-01", "S03-EMPTY-01", "S03-REJECT-01", "S03-LEVEL-01", "S03-ADDRESS-01", "S07-POLICY-01"],
+        "effect": "Settings parsing, defaults, packet duration and policy errors. The parser enforces exact log levels and passes address fields through without format validation."
       },
       {
         "positions": ["127:20", "127:69"],

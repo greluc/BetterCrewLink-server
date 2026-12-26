@@ -14,7 +14,9 @@
     "S03-PTIME-DEFAULT",
     "S03-PTIME-20",
     "S03-PTIME-40",
-    "S03-REJECT-01"
+    "S03-REJECT-01",
+    "S03-LEVEL-01",
+    "S03-ADDRESS-01"
   ],
   "tests/parity/directory.test.cjs": [
     "S06-LIST-01",
