@@ -24,7 +24,7 @@ node --test
 node --test tests/parity/tls.cjs
 ```
 
-The standard command discovers 40 legacy tests and 39 reference cases. The separate
+The standard command discovers 40 legacy tests and 41 reference cases. The separate
 **S02-TLS-01** command is required for complete server results. It requires the OpenSSL
 CLI. On Windows the default is the Git for Windows executable under Program Files.
 On Linux it uses `openssl` from PATH. Set `BCL_PARITY_OPENSSL` to override the executable.
@@ -145,12 +145,21 @@ native Linux AMD64 and ARM64, per-case branch and function coverage, independent
 sustained load, link saturation, the ten-minute channel deadline and failure recovery.
 A reference run alone cannot close B2.
 
+## Worker delivery
+
+[S10-DRAIN-01](drain.test.cjs) fills a pair of linked worker ports with 512
+distinct frames and records two rejected attempts before the first positive
+acknowledgement. The next send succeeds. A reverse binding on the same ordered
+port marks the end of the last batch. The test compares every accepted frame in
+order and checks that the route refuses delivery after release. Actual UDP
+fallback and sustained load require separate observations.
+
 ## Native comparison
 
 The [reference workflow](../../.github/workflows/reference.yml) verifies the native
 architecture and runs the HTTP, TLS, Socket.IO and TURN checks on each Linux runner.
 The [input lock](../../reference/b0.json) covers the test files and inputs. The workflow
-checks all 81 case results against it and runs five report controls and four capture controls.
+checks all 82 case results against it and runs five report controls and four capture controls.
 S07-SAMPLE-01 uses two synthetic workers to check current utilisation, sampling
 order, clock skew and repeated deltas against the same starting counters.
 The test uses the compiled pool without opening sockets or starting threads.
@@ -159,7 +168,7 @@ The [reporter](verify.mjs) checks the expected legacy titles and the
 After compilation, run `node reference/coverage/run.mjs <new-report-path>` with
 Node 26.15.1. Each case runs separately. The [module sets](../../reference/coverage/groups.json)
 specify the direct and isolated modules observed for each case. The runner rejects
-missing modules, unexpected process contexts and invalid ranges. It repeats five
+missing modules, unexpected process contexts and invalid ranges. It repeats six
 relay cases twice to measure variability. The extra runs do not increase the case count.
 In `ranges.json` each capture stores a relative module path, the isolation flag and
 blocks as `[functionName, isBlockCoverage, ranges]`. A range contains the inclusive

@@ -13,12 +13,13 @@ const sample = {
 
 test('accept the full reviewed case set in any completion order', () => {
 	checkReport({ ...sample, results: [...sample.results].reverse() }, reference);
-	assert.equal(sample.results.length, 81);
+	assert.equal(sample.results.length, 82);
 });
 
 test('reject changed, missing and additional reference inputs', () => {
 	for (const file of ['src/index.ts', 'views/index.pug', 'public/home.css', 'tests/parity/lib/session.cjs',
 		'tests/parity/lib/server.cjs', 'tests/parity/lib/loopback.cjs', 'tests/parity/lib/coverage.cjs',
+		'tests/parity/drain.test.cjs', 'tests/parity/lib/drain.cjs',
 		'tests/parity/config.test.cjs', 'tests/parity/close.test.cjs', 'tests/parity/adapters.test.cjs', 'tests/parity/source-map.json',
 		'tests/parity/baseline/legacy.json', 'tests/parity/baseline/additional.json', 'yarn.lock']) {
 		const edited = { ...reference.files, [file]: 'modified' };
@@ -46,7 +47,7 @@ test('reject altered evidence even when its complete flag remains true', () => {
 });
 
 test('reject missing configuration, close, diagnostic and reserve observations in a complete report', () => {
-	for (const id of ['S03-LEVEL-01', 'S03-ADDRESS-01', 'S07-CLOSE-01', 'S08-RESERVE-01', 'S09-SEND-01', 'S10-SEND-01', 'S07-SAMPLE-01']) {
+	for (const id of ['S03-LEVEL-01', 'S03-ADDRESS-01', 'S07-CLOSE-01', 'S08-RESERVE-01', 'S09-SEND-01', 'S10-SEND-01', 'S07-SAMPLE-01', 'S10-DRAIN-01']) {
 		const results = sample.results.filter(row => row.id !== id);
 		assert.throws(() => checkReport({ ...sample, results }, reference), new RegExp('Missing results ' + id));
 	}
@@ -66,14 +67,16 @@ function verifyAssignments(map) {
 		}
 	}
 	assert.equal(map.source, reference.product);
-	assert.equal(active.length, 76);
+	assert.equal(active.length, 77);
 	assert.deepEqual([...assigned].sort(), active.sort(), 'Active server case assignments');
 }
 
 test('each active server case has a function group, including legacy cases with field observations', () => {
 	const map = JSON.parse(readFileSync(new URL('../tests/parity/source-map.json', import.meta.url), 'utf8'));
 	verifyAssignments(map);
-	for (const id of ['S-B0-04-02', 'S-B0-06-05', 'S10-SEND-01']) {
+	const pages = map.files['src/index.ts'].filter(group => group.positions.includes('53:50'));
+	assert.deepEqual(pages.map(group => group.cases), [['S02-PAGES-01', 'S02-TLS-01']]);
+	for (const id of ['S-B0-04-02', 'S-B0-06-05', 'S10-SEND-01', 'S10-DRAIN-01']) {
 		const edited = structuredClone(map);
 		for (const group of Object.values(edited.files).flat()) {
 			group.cases = group.cases.filter(item => item !== id);

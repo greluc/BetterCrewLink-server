@@ -15,7 +15,7 @@ const groups = JSON.parse(readFileSync(new URL('./groups.json', import.meta.url)
 const portable = (base, file) => relative(base, file).replaceAll('\\', '/');
 const digest = data => createHash('sha256').update(data).digest('hex');
 const timeoutMs = 60_000;
-const repeatIds = ['S-B0-03-03', 'S-B0-05-02', 'S07-BIND-01', 'S10-SPLIT-01', 'S08-INDEPENDENT-01'];
+const repeatIds = ['S-B0-03-03', 'S10-DRAIN-01', 'S-B0-05-02', 'S07-BIND-01', 'S10-SPLIT-01', 'S08-INDEPENDENT-01'];
 const repeatCount = 2;
 
 function compiled() {

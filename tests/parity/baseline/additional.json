@@ -61,6 +61,9 @@
     "S04-EIO3-01",
     "P01-CROSS-01"
   ],
+  "tests/parity/drain.test.cjs": [
+    "S10-DRAIN-01"
+  ],
   "tests/parity/workers.test.cjs": [
     "S07-SAMPLE-01"
   ]

@@ -8,7 +8,7 @@ import process from 'node:process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const canonical = bytes => bytes.toString('utf8').replaceAll('\r\n', '\n');
-const pinned = '32f34babd6411a35045830b386177d74081bf12d876b20bdba190b658731fd5b';
+const pinned = 'f6f776cf2fbb3b6002e56a2a59236dabd99498b8e5b8b63044132bca6c00fee7';
 const manifest = canonical(readFileSync(new URL('./b0.json', import.meta.url)));
 assert.equal(sha256(manifest), pinned, 'Unreviewed reference lock');
 const lock = JSON.parse(manifest);
@@ -48,7 +48,7 @@ function expectations(inputs) {
 	const additions = Object.entries(read('additional')).flatMap(([file, ids]) =>
 		ids.map(id => ({ id, title: titles.get(id), file, scope: 'reference' })));
 	assert.equal(legacy.length, 40, 'Legacy cases');
-	assert.equal(additions.length, 41, 'Reference cases');
+	assert.equal(additions.length, 42, 'Reference cases');
 	assert.equal(titles.size, additions.length, 'Reference titles');
 	const items = [...legacy, ...additions];
 	assert.equal(new Set(items.map(item => item.id)).size, items.length, 'Repeated ID');

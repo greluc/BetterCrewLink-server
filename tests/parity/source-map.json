@@ -53,7 +53,7 @@
         "effect": "Closing the HTTP server through the fixture releases the live TURN listener and allocation. The child exits without a signal."
       },
       {
-        "positions": ["53:50", "54:21", "82:1"],
+        "positions": ["54:21", "82:1"],
         "classification": "behaviour",
         "cases": ["S01-START-01", "S01-PROXY-01", "S05-HOST-01", "S06-LIST-01"],
         "effect": "Health and directory counts with different membership and listing states."
@@ -69,6 +69,12 @@
         "classification": "behaviour",
         "cases": ["S07-BIND-01"],
         "effect": "Unsuccessful listener startup exits with a diagnostic."
+      },
+      {
+        "positions": ["53:50"],
+        "classification": "behaviour",
+        "cases": ["S02-PAGES-01", "S02-TLS-01"],
+        "effect": "The home page invokes the live counts callback. The HTTP case checks the connected user count."
       }
     ],
     "src/interfaces/gameState.ts": [
@@ -123,7 +129,7 @@
       {
         "positions": ["15:1", "62:1", "68:3", "70:28", "75:11", "81:3"],
         "classification": "behaviour",
-        "cases": ["S10-SAME-01", "S10-SPLIT-01", "S-B0-03-02"],
+        "cases": ["S10-SAME-01", "S10-SPLIT-01", "S-B0-03-02", "S10-DRAIN-01"],
         "effect": "Reciprocal delivery, endpoint identity and release."
       },
       {
@@ -135,8 +141,8 @@
       {
         "positions": ["25:1", "26:37", "39:1", "42:21", "50:25"],
         "classification": "behaviour",
-        "cases": ["S10-SPLIT-01", "S-B0-03-03", "S-B0-03-04"],
-        "effect": "Worker delivery and generation changes. Saturation is exercised only in the supporting legacy tests."
+        "cases": ["S10-SPLIT-01", "S-B0-03-03", "S-B0-03-04", "S10-DRAIN-01"],
+        "effect": "Worker delivery and generation changes. Acknowledgement restores capacity after saturation."
       }
     ],
     "src/mobileSessions.ts": [
@@ -201,8 +207,8 @@
       {
         "positions": ["8:1", "12:2", "19:3", "22:3", "43:1"],
         "classification": "internal-support",
-        "cases": ["S-B0-03-03", "S-B0-03-04", "S10-SPLIT-01"],
-        "effect": "Worker batching and congestion fallback require internal controls. Public observations compare an ordered burst and a payload larger than a batch."
+        "cases": ["S-B0-03-03", "S-B0-03-04", "S10-SPLIT-01", "S10-DRAIN-01"],
+        "effect": "The worker queue preserves all 513 accepted frames across saturation and recovery. Public observations compare an ordered burst and a payload larger than a batch."
       }
     ],
     "src/relayPool.ts": [
