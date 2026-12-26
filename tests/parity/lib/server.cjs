@@ -2,12 +2,14 @@ const assert = require('node:assert/strict');
 const { fork } = require('node:child_process');
 const { cp, mkdir, mkdtemp, rm, writeFile } = require('node:fs/promises');
 const { tmpdir } = require('node:os');
-const { join, resolve } = require('node:path');
+const { isAbsolute, join, resolve } = require('node:path');
 const { once } = require('node:events');
 
 const root = resolve(__dirname, '../../..');
 const loopback = '127.0.0.1';
 const startupDeadline = 15000;
+const coverage = process.env.BCL_PARITY_COVERAGE_DIR;
+if (coverage) assert.ok(isAbsolute(coverage), 'An absolute coverage directory is required');
 
 async function workspace(dir, { config = { iceServers: [] }, dotEnv, prepare }) {
 	for (const name of ['dist', 'views', 'public']) {
@@ -28,8 +30,22 @@ async function launch(t, options) {
 	let closed;
 	async function stop() {
 		if (!child) return;
-		if (child.exitCode === null && child.signalCode === null) child.kill();
-		await closed;
+		try {
+			if (coverage && child.connected && child.exitCode === null && child.signalCode === null) {
+				const reply = once(child, 'message', { signal: AbortSignal.timeout(startupDeadline) });
+				child.send('capture');
+				const [message] = await reply;
+				assert.equal(message, 'captured');
+			}
+		} finally {
+			if (child.exitCode === null && child.signalCode === null) child.kill();
+			await closed;
+		}
+	}
+	async function gracefulClose() {
+		const exit = once(child, 'close', { signal: AbortSignal.timeout(startupDeadline) });
+		child.send('close');
+		return exit;
 	}
 	t.after(async () => {
 		try {
@@ -48,6 +64,7 @@ async function launch(t, options) {
 			TEMP: dir, TMP: dir, TMPDIR: dir, SystemRoot: process.env.SystemRoot,
 			HOSTNAME: loopback, PORT: '0',
 			...options.env,
+			NODE_V8_COVERAGE: coverage || '',
 		},
 	});
 	let diagnostic = '';
@@ -62,16 +79,16 @@ async function launch(t, options) {
 	]);
 	child.stdout.off('data', collect).resume();
 	child.stderr.off('data', collect).resume();
-	return { ...result, stop };
+	return { ...result, stop, gracefulClose };
 }
 
 async function running(t, options = {}) {
-	const { address, diagnostic, stop } = await launch(t, options);
+	const { address, diagnostic, stop, gracefulClose } = await launch(t, options);
 	assert.ok(address, diagnostic);
 	assert.equal(address.address, loopback);
 	const url = 'http://' + loopback + ':' + address.port;
 	await checkReady(url);
-	return { url, stop };
+	return { url, stop, gracefulClose };
 }
 
 async function rejectsStartup(t, options, expected) {

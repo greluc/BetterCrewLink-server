@@ -16,13 +16,15 @@ Avoid parallel load simulations while collecting timing measurements.
 ```powershell
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
+node reference/check.mjs
+node --test reference/controls.mjs
 node node_modules/typescript/bin/tsc -p tsconfig.protocol.json
 node node_modules/typescript/bin/tsc
 node --test
 node --test tests/parity/tls.cjs
 ```
 
-The standard command discovers 40 legacy tests and 33 reference cases. The separate
+The standard command discovers 40 legacy tests and 37 reference cases. The separate
 **S02-TLS-01** command is required for complete server results. It requires the OpenSSL
 CLI. On Windows the default is the Git for Windows executable under Program Files.
 On Linux it uses `openssl` from PATH. Set `BCL_PARITY_OPENSSL` to override the executable.
@@ -32,8 +34,15 @@ runs the standard suite. A build passing on a slim image alone cannot close TLS 
 
 For a diagnostic view of the compiled application run
 `node --test --experimental-test-coverage --test-coverage-include="dist/**/*.js" --test-coverage-include-all`.
-This captures in-process legacy coverage. Server copies run in isolated child processes and
-are outside this path filter. Treat aggregate coverage as complementary to case results.
+This captures in-process coverage including the adapter cases. Server copies run in
+isolated child processes outside this path filter. For one case at a time, set
+`BCL_PARITY_COVERAGE_DIR` to a new absolute scratch directory and run the matching file
+with `node --test --test-name-pattern '^S07-CLOSE-01 ' tests/parity/close.test.cjs`.
+Clear the variable after the run. The fixture passes the directory as `NODE_V8_COVERAGE`
+to its child and [collects counters](lib/coverage.cjs) from live TURN workers and the
+main thread before shutdown. Processes exiting on their own may emit more snapshots.
+Combine all matching `bcl-reference-*/dist/*.js` entries for the case. A startup failure
+can end before the workers respond. Verify which scripts each report actually contains.
 The legacy suite also exercises paths outside the port scope. Keep them out of parity totals.
 
 ## Public observations
@@ -46,7 +55,7 @@ The legacy suite also exercises paths outside the port scope. Keep them out of p
 | S04 | Open native polling and WebSocket connections, observe the upgrade, legacy polling handshake, namespace rejection, room-local voice activity, OBS filtering and new socket identity on return. |
 | S05 | Check rosters before and after ownership and identity changes. The host case compares six clients, two overlapping rooms and a public listing. It must reject an injected stale listing and an extra delivery in the other room. |
 | S06 | Compare publication, update, suppression, retraction, ID reuse rules and exact acknowledgements. Preserve UTF-16 limits and phase timestamps across updates. |
-| S07 | Start real relay workers on ephemeral loopback listeners. Observe balanced leases, partial startup failure, port reuse and configuration rejection. |
+| S07 | Start real relay workers on ephemeral loopback listeners. Observe balanced leases, partial startup failure, configuration rejection and port reuse after HTTP close. |
 | S08 | Use independent UDP endpoints to allocate, retransmit, renew, expire and release. A held allocation port forces a 508 response. Releasing it must permit a new allocation. |
 | S09 | Bind a peer, reject conflicting assignments, renew the binding and verify exact payloads with and without padding in both directions. Check both the intended recipient and an unrelated socket. |
 | S10 | Send reciprocal traffic through one and two listeners. Compare the peer channel number, bytes, 72 ordered payloads, a 4,097-byte payload and silence after release. |
@@ -57,8 +66,11 @@ The legacy suite also exercises paths outside the port scope. Keep them out of p
 configuration, empty environment except for fixture settings, and isolated copies of the
 application, templates and styles. [The preload](lib/loopback.cjs) constrains the otherwise
 unspecified TCP bind address to IPv4 loopback and reports the bound port over IPC.
-Readiness requires a real HTTP response. Stopping a fixture terminates the child and removes
-the directory. This does not exercise a graceful in-process close or public interface binding.
+Readiness requires a real HTTP response. Normal teardown terminates the child and removes
+its directory. **S07-CLOSE-01** instead invokes the live Node HTTP server's `close()` via
+the fixture IPC channel after a real TURN allocation. The child must exit with status
+zero and no signal. Both UDP ports must accept new binds. This observes the close callback.
+OS signal handling and any publicly reachable shutdown mechanism need separate evidence.
 
 To replay **S05-HOST-01** against an independently started process, set `BCL_PARITY_HOST_URL`
 to a dedicated origin of the form `http://127.0.0.1:PORT` without a trailing slash and run
@@ -83,6 +95,25 @@ success. All replies must identify the same allocation. After renewal to one sec
 fixture leaves 250 ms scheduling margin before reallocating. For silence checks the
 observation window is 100 ms. Set user-facing audio budgets separately from these local test bounds.
 
+## Isolated adapter observations
+
+The [adapter suite](adapters.test.cjs) supplements the wire tests. These three cases
+exercise internal behaviour independently of network failures.
+
+- **S09-SEND-01** completes one send with an error and one successfully in each UDP
+  direction. Each error must reach the diagnostic sink exactly once with its own message.
+  Check the destination, frame and payload bounds on both attempts.
+- **S10-SEND-01** drives a real local route with a simulated client socket. The callback
+  reports a failed delivery once, rewrites the next channel correctly and stops receiving
+  frames after the relay closes. A UDP timeout alone cannot establish a send error.
+- **S08-RESERVE-01** distinguishes pending duplicates from a downstream discard.
+  The reviewed `node-turn` 0.0.6 allocator in `lib/methods/allocate.js` calls only
+  `reply.addAttribute`, `reply.resolve` and `reply.reject`. The test pins the version,
+  LF-normalised SHA-256 and call names. An in-flight duplicate takes the direct discard
+  branch at `src/turnAllocations.ts:47`. The wrapper at line 59 is unreachable through
+  that allocator. A substitute allocation listener invokes it to verify that the pending
+  tuple becomes reusable. Keep this reserve check separate from wire acceptance.
+
 ## Source decisions and outstanding evidence
 
 The source map keys are pinned paths. Positions are one-based line and column pairs
@@ -91,13 +122,11 @@ interface-only files. Each of the 144 function positions has one proposed dispos
 Case links describe an observable effect or a supporting test. They do not prove execution
 of every branch.
 
-- **107 behaviour positions** have candidate public observations.
-- **13 internal-support positions** require review of worker selection, batching,
-  timing or diagnostic controls alongside the observable outcomes.
+- **108 behaviour positions** have candidate public observations.
+- **17 internal-support positions** require review of worker selection, batching,
+  timing, diagnostic controls and the allocator reserve alongside the observable outcomes.
 - **18 excluded-mobile positions** are outside the desktop/server port.
 - **One client-owned position** mirrors desktop negotiation policy. Check it in the desktop suite.
-- **Five open positions** require a graceful-close test, allocator discard reachability
-  analysis and a controlled way to observe send errors.
 
 The shared load scenarios, real voice output and measurements on independent machines
 remain separate. Additional evidence is needed for container lifecycle and networking,
@@ -109,6 +138,8 @@ A reference run alone cannot close B2.
 
 The [reference workflow](../../.github/workflows/reference.yml) verifies the native
 architecture and runs the HTTP, TLS, Socket.IO and TURN checks on each Linux runner.
+The [input lock](../../reference/b0.json) covers the test files and inputs. The workflow
+checks all 78 case results against it and runs four separate evidence controls.
 The [reporter](verify.mjs) checks the expected legacy titles and the
 [additional IDs](baseline/additional.json). A missing or duplicate test fails the job.
 The image smoke check runs without published ports. The report records test execution

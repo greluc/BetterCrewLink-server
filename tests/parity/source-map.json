@@ -48,9 +48,9 @@
       },
       {
         "positions": ["50:34"],
-        "classification": "open",
-        "cases": [],
-        "effect": "Server close callback needs a graceful-close path. Process teardown alone does not establish this."
+        "classification": "behaviour",
+        "cases": ["S07-CLOSE-01"],
+        "effect": "Closing the HTTP server through the fixture releases the live TURN listener and allocation. The child exits without a signal."
       },
       {
         "positions": ["53:50", "54:21", "82:1"],
@@ -304,9 +304,9 @@
       },
       {
         "positions": ["59:4"],
-        "classification": "open",
-        "cases": [],
-        "effect": "The downstream allocator discard callback needs a reachability decision. Pending duplicate disposal uses a different call site."
+        "classification": "internal-support",
+        "cases": ["S08-RESERVE-01"],
+        "effect": "Pinned node-turn 0.0.6 never calls the downstream discard hook. A substitute allocator checks that this reserve path frees the pending tuple for retry."
       }
     ],
     "src/turnChannels.ts": [
@@ -318,9 +318,9 @@
       },
       {
         "positions": ["43:18"],
-        "classification": "open",
-        "cases": [],
-        "effect": "Send errors lack an independent observable failure fixture."
+        "classification": "internal-support",
+        "cases": ["S10-SEND-01"],
+        "effect": "A local delivery adapter reports one send error to the diagnostic sink, accepts the next frame and unbinds on close."
       },
       {
         "positions": ["46:46"],
@@ -344,9 +344,9 @@
       },
       {
         "positions": ["38:1", "39:9"],
-        "classification": "open",
-        "cases": [],
-        "effect": "Send error reporting lacks a deterministic fault fixture."
+        "classification": "internal-support",
+        "cases": ["S09-SEND-01"],
+        "effect": "Synthetic UDP completions verify each direction reports its own error exactly once and accepts a later successful completion."
       },
       {
         "positions": ["67:1", "70:34", "70:50"],

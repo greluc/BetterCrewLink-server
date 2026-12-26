@@ -1,4 +1,12 @@
 {
+  "tests/parity/adapters.test.cjs": [
+    "S08-RESERVE-01",
+    "S09-SEND-01",
+    "S10-SEND-01"
+  ],
+  "tests/parity/close.test.cjs": [
+    "S07-CLOSE-01"
+  ],
   "tests/parity/config.test.cjs": [
     "S03-MISSING-01",
     "S03-PARTIAL-01",
