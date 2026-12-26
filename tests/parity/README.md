@@ -198,3 +198,28 @@ bytes and wrong channels fail capture. The separate strict check exits with code
 for any inversion. CI uses `--observe` to emit an explicit warning and retain the
 measured BCL result alongside the 82 cases. An `ordered` value of `false` remains
 a failed ordering requirement even if the capture job succeeds.
+
+## Controlled delivery and binding replacement
+
+From the compiled server root, choose a fresh report path and run the three
+scenarios in sequence. Each uses local endpoints and two workers. Three rounds
+are recorded with the same inputs.
+
+```powershell
+$env:BCL_DELIVERY_REPORT = Join-Path $env:RUNNER_TEMP 'delivery.json'
+node --test tests/parity/delivery/capture.mjs
+node --test tests/parity/delivery/controls.mjs
+node tests/parity/delivery/check.mjs $env:BCL_DELIVERY_REPORT
+```
+
+The queue scenario holds acknowledgements for 512 messages. The next two
+messages travel over UDP before worker delivery resumes for message 515.
+The delayed scenario additionally holds message 512 while the two UDP
+messages arrive. The replacement scenario reuses the same port with a new
+binding. Only the second message may reach the new channel.
+
+The reference check validates paths, contents, acknowledgements, binding
+generations and observed order. The strict check separately requires send
+order and exits with code 1 on inversion. CI uses `--observe` to retain the
+report and warn about the inversion. These controlled local sequences
+measure routing behavior independently of distributed load tests.

@@ -52,6 +52,12 @@ jobs:
           export BCL_ORDER_REPORT="$RUNNER_TEMP/order.json"
           node --test tests/parity/order/controls.mjs tests/parity/order/capture.mjs
           node tests/parity/order/check.mjs "$BCL_ORDER_REPORT" --observe
+      - name: Record controlled worker delivery and replacement bindings
+        run: |
+          export BCL_DELIVERY_REPORT="$RUNNER_TEMP/delivery.json"
+          node --test tests/parity/delivery/capture.mjs
+          node --test tests/parity/delivery/controls.mjs
+          node tests/parity/delivery/check.mjs "$BCL_DELIVERY_REPORT" --observe
       - name: Collect per-case V8 ranges
         run: node reference/coverage/run.mjs "$RUNNER_TEMP/ranges.json"
       - name: Exercise the final non-root image without external networking
@@ -91,6 +97,7 @@ jobs:
             ${{ runner.temp }}/server.json
             ${{ runner.temp }}/ranges.json
             ${{ runner.temp }}/order.json
+            ${{ runner.temp }}/delivery.json
             ${{ runner.temp }}/image
             ${{ runner.temp }}/driver
             ${{ runner.temp }}/image-host.tap

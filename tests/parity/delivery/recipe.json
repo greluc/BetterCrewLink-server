@@ -1,0 +1,10 @@
+{
+	"port": { "pending": 512, "ack": 64 },
+	"channel": { "left": 16384, "right": 16385, "next": 16386 },
+	"bursts": 32,
+	"length": 48,
+	"quietMs": 150,
+	"limitMs": 8000,
+	"modes": ["queue", "overtake", "replace"],
+	"rounds": 3
+}
