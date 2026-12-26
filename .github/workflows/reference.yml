@@ -35,6 +35,8 @@ jobs:
         run: |
           test "$(node -p process.arch)" = "${{ matrix.node_arch }}"
           test "$(dpkg --print-architecture)" = "${{ matrix.platform }}"
+          node reference/check.mjs
+          node --test reference/controls.mjs
           npm install --prefix "$RUNNER_TEMP/tool" --ignore-scripts --no-audit --no-fund yarn@1.22.22
           export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
           yarn install --frozen-lockfile --non-interactive --ignore-scripts
@@ -44,20 +46,35 @@ jobs:
           node --test --test-reporter=spec --test-reporter-destination=stdout \
             --test-reporter=./tests/parity/verify.mjs --test-reporter-destination="$RUNNER_TEMP/server.json" \
             'tests/*.test.cjs' 'tests/parity/*.test.cjs' tests/parity/tls.cjs
+          node reference/check.mjs "$RUNNER_TEMP/server.json"
       - name: Exercise the final non-root image without external networking
         run: |
           docker build --platform linux/${{ matrix.platform }} --iidfile "$RUNNER_TEMP/image" .
           image="$(cat "$RUNNER_TEMP/image")"
           test "$(docker image inspect -f '{{.Architecture}}' "$image")" = "${{ matrix.platform }}"
-          id="$(docker run --network none --read-only --cap-drop ALL --detach "$image")"
+          docker build --platform linux/${{ matrix.platform }} --target build --iidfile "$RUNNER_TEMP/driver" .
+          driver="$(cat "$RUNNER_TEMP/driver")"
+          test "$(docker image inspect -f '{{.Architecture}}' "$driver")" = "${{ matrix.platform }}"
+          printf 'iceServers: []\n' > "$RUNNER_TEMP/local.yml"
+          id="$(docker run --network none --read-only --cap-drop ALL --detach \
+            --mount "type=bind,src=$RUNNER_TEMP/local.yml,dst=/app/config/peerConfig.yml,readonly" "$image")"
           trap 'docker rm -f "$id" >/dev/null' EXIT
-          for i in {1..20}; do
-            if docker exec "$id" /nodejs/bin/node -e 'const assert = require("node:assert/strict"); assert.notEqual(process.getuid(),0); fetch("http://127.0.0.1:9736/health",{signal:AbortSignal.timeout(2000)}).then(async response=>{assert.equal(response.status,200); const data=await response.json(); assert.equal(data.connectionCount,0); assert.equal(data.lobbiesCount,0)})'; then
-              exit 0
-            fi
-            sleep 1
-          done
-          exit 1
+          ready() {
+            for i in {1..20}; do
+              if docker exec "$id" /nodejs/bin/node -e 'const assert = require("node:assert/strict"); assert.notEqual(process.getuid(),0); fetch("http://127.0.0.1:9736/health",{signal:AbortSignal.timeout(2000)}).then(async response=>{assert.equal(response.status,200); const data=await response.json(); assert.equal(data.connectionCount,0); assert.equal(data.lobbiesCount,0)})'; then
+                return 0
+              fi
+              sleep 1
+            done
+            return 1
+          }
+          ready
+          docker run --rm --network "container:$id" --read-only --cap-drop ALL \
+            -e BCL_PARITY_HOST_URL=http://127.0.0.1:9736 "$driver" \
+            node --test --test-reporter=tap tests/parity/host.test.cjs > "$RUNNER_TEMP/image-host.tap"
+          grep -E '^ok 1 - S05-HOST-01 ' "$RUNNER_TEMP/image-host.tap"
+          grep -Fx '# pass 1' "$RUNNER_TEMP/image-host.tap"
+          ready
       - name: Retain the case report and image ID
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -66,5 +83,7 @@ jobs:
           path: |
             ${{ runner.temp }}/server.json
             ${{ runner.temp }}/image
+            ${{ runner.temp }}/driver
+            ${{ runner.temp }}/image-host.tap
           if-no-files-found: error
           retention-days: 14
