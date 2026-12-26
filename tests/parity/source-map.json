@@ -227,7 +227,7 @@
       {
         "positions": ["70:16", "70:34", "71:3", "72:30", "73:11", "74:17"],
         "classification": "internal-support",
-        "cases": ["S-B0-05-02"],
+        "cases": ["S-B0-05-02", "S07-SAMPLE-01"],
         "effect": "Worker utilisation telemetry is an internal diagnostic. Capacity still needs real load evidence."
       }
     ],

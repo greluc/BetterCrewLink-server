@@ -1,0 +1,42 @@
+{
+  "workers": [
+    {
+      "port": 10101,
+      "current": 0.125,
+      "start": {
+        "active": 12,
+        "idle": 20,
+        "utilization": 0.375
+      },
+      "deltas": [
+        {
+          "active": 3,
+          "idle": 1
+        },
+        {
+          "active": 0,
+          "idle": 0
+        }
+      ]
+    },
+    {
+      "port": 10102,
+      "current": 0.875,
+      "start": {
+        "active": 30,
+        "idle": 10,
+        "utilization": 0.75
+      },
+      "deltas": [
+        {
+          "active": 0,
+          "idle": 6
+        },
+        {
+          "active": 4,
+          "idle": -1
+        }
+      ]
+    }
+  ]
+}

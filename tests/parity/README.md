@@ -150,7 +150,10 @@ A reference run alone cannot close B2.
 The [reference workflow](../../.github/workflows/reference.yml) verifies the native
 architecture and runs the HTTP, TLS, Socket.IO and TURN checks on each Linux runner.
 The [input lock](../../reference/b0.json) covers the test files and inputs. The workflow
-checks all 80 case results against it and runs four separate evidence controls.
+checks all 81 case results against it and runs five separate evidence controls.
+S07-SAMPLE-01 uses two synthetic workers to check current utilisation, sampling
+order, clock skew and repeated deltas against the same starting counters.
+The test uses the compiled pool without opening sockets or starting threads.
 The [reporter](verify.mjs) checks the expected legacy titles and the
 [additional IDs](baseline/additional.json). A missing or duplicate test fails the job.
 The image smoke check runs without published ports. The report records test execution

@@ -13,7 +13,7 @@ const sample = {
 
 test('accept the full reviewed case set in any completion order', () => {
 	checkReport({ ...sample, results: [...sample.results].reverse() }, reference);
-	assert.equal(sample.results.length, 80);
+	assert.equal(sample.results.length, 81);
 });
 
 test('reject changed, missing and additional reference inputs', () => {
@@ -46,7 +46,7 @@ test('reject altered evidence even when its complete flag remains true', () => {
 });
 
 test('reject missing configuration, close, diagnostic and reserve observations in a complete report', () => {
-	for (const id of ['S03-LEVEL-01', 'S03-ADDRESS-01', 'S07-CLOSE-01', 'S08-RESERVE-01', 'S09-SEND-01', 'S10-SEND-01']) {
+	for (const id of ['S03-LEVEL-01', 'S03-ADDRESS-01', 'S07-CLOSE-01', 'S08-RESERVE-01', 'S09-SEND-01', 'S10-SEND-01', 'S07-SAMPLE-01']) {
 		const results = sample.results.filter(row => row.id !== id);
 		assert.throws(() => checkReport({ ...sample, results }, reference), new RegExp('Missing results ' + id));
 	}
@@ -66,7 +66,7 @@ function verifyAssignments(map) {
 		}
 	}
 	assert.equal(map.source, reference.product);
-	assert.equal(active.length, 75);
+	assert.equal(active.length, 76);
 	assert.deepEqual([...assigned].sort(), active.sort(), 'Active server case assignments');
 }
 
