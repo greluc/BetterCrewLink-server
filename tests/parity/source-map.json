@@ -15,7 +15,7 @@
       {
         "positions": ["4:1", "21:1", "26:15"],
         "classification": "behaviour",
-        "cases": ["S02-PAGES-01", "S02-TLS-01"],
+        "cases": ["S02-PAGES-01", "S02-TLS-01", "S-B0-01-02"],
         "effect": "HTTP and HTTPS links, HTML and invalid addresses."
       },
       {
@@ -97,7 +97,7 @@
       {
         "positions": ["17:2", "19:2", "31:2", "38:29"],
         "classification": "behaviour",
-        "cases": ["S06-LIST-01", "S05-HOST-01"],
+        "cases": ["S06-LIST-01", "S05-HOST-01", "S-B0-06-15"],
         "effect": "Private subscription, snapshot and observer updates."
       },
       {
@@ -109,13 +109,13 @@
       {
         "positions": ["48:4", "97:1"],
         "classification": "behaviour",
-        "cases": ["S06-LIST-01", "S06-BOUNDS-01"],
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S-B0-06-07"],
         "effect": "Unknown, available, full and in-progress acknowledgements."
       },
       {
         "positions": ["60:2", "68:2"],
         "classification": "behaviour",
-        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S05-HOST-01"],
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S05-HOST-01", "S-B0-06-07", "S-B0-06-15"],
         "effect": "Publication, replacement, host loss and withdrawal."
       }
     ],
@@ -151,19 +151,19 @@
       {
         "positions": ["50:1", "54:1", "59:14", "68:26"],
         "classification": "behaviour",
-        "cases": ["S03-PTIME-20", "S03-PTIME-40", "S03-REJECT-01"],
+        "cases": ["S03-PTIME-20", "S03-PTIME-40", "S03-REJECT-01", "S-B0-04-06"],
         "effect": "Host labels, URL forms, transport, credentials and port limits."
       },
       {
         "positions": ["88:1"],
         "classification": "behaviour",
-        "cases": ["S03-PARTIAL-01", "S03-EMPTY-01", "S03-REJECT-01", "S03-LEVEL-01", "S03-ADDRESS-01", "S07-POLICY-01"],
+        "cases": ["S03-PARTIAL-01", "S03-EMPTY-01", "S03-REJECT-01", "S03-LEVEL-01", "S03-ADDRESS-01", "S07-POLICY-01", "S-B0-04-05", "S-B0-04-06", "S-B0-04-01", "S-B0-04-02", "S-B0-04-03", "S-B0-04-04"],
         "effect": "Settings parsing, defaults, packet duration and policy errors. The parser enforces exact log levels and passes address fields through without format validation."
       },
       {
         "positions": ["127:20", "127:69"],
         "classification": "behaviour",
-        "cases": ["S03-PTIME-DEFAULT", "S03-REJECT-01"],
+        "cases": ["S03-PTIME-DEFAULT", "S03-REJECT-01", "S-B0-04-06"],
         "effect": "Required TURN presence with and without a suitable endpoint."
       }
     ],
@@ -187,7 +187,7 @@
       {
         "positions": ["1:1", "16:1", "27:1"],
         "classification": "behaviour",
-        "cases": ["P01-WIRE-01", "P01-CROSS-01", "S04-OBS-01"],
+        "cases": ["P01-WIRE-01", "P01-CROSS-01", "S04-OBS-01", "S-B0-06-14"],
         "effect": "Candidate, offer, answer and separate overlay routing."
       },
       {
@@ -209,7 +209,7 @@
       {
         "positions": ["10:1", "18:14", "22:19"],
         "classification": "behaviour",
-        "cases": ["S07-POLICY-01", "S-B0-05-01"],
+        "cases": ["S07-POLICY-01", "S-B0-05-01", "S-B0-04-05"],
         "effect": "Port separation and range partition. Remainder allocation has an internal check."
       },
       {
@@ -243,43 +243,43 @@
       {
         "positions": ["14:1", "23:22", "49:1"],
         "classification": "behaviour",
-        "cases": ["S04-NAMESPACE-01", "S04-EIO3-01", "S04-UPGRADE-01", "S07-LEASE-01", "S03-MISSING-01"],
+        "cases": ["S04-NAMESPACE-01", "S04-EIO3-01", "S04-UPGRADE-01", "S07-LEASE-01", "S03-MISSING-01", "S-B0-06-01", "S-B0-06-03"],
         "effect": "Negotiation, startup configuration and leases."
       },
       {
         "positions": ["25:38"],
         "classification": "behaviour",
-        "cases": ["P02-PROBE-01", "S07-LEASE-01"],
+        "cases": ["P02-PROBE-01", "S07-LEASE-01", "S-B0-06-02"],
         "effect": "Single probe acknowledgement with no room or lease."
       },
       {
         "positions": ["43:3", "59:2"],
         "classification": "behaviour",
-        "cases": ["S05-HOST-01", "S05-ID-01", "S04-DISCONNECT-01"],
+        "cases": ["S05-HOST-01", "S05-ID-01", "S04-DISCONNECT-01", "S-B0-06-08"],
         "effect": "Live lobby counts and cleanup on leave and disconnect."
       },
       {
         "positions": ["68:20", "85:18", "89:23"],
         "classification": "behaviour",
-        "cases": ["S05-HOST-01", "S05-ID-01", "S04-JOIN-01"],
+        "cases": ["S05-HOST-01", "S05-ID-01", "S04-JOIN-01", "S-B0-06-13"],
         "effect": "Identity before and after join, target checks and invalid input."
       },
       {
         "positions": ["96:19"],
         "classification": "behaviour",
-        "cases": ["S04-OBS-01", "S05-HOST-01"],
+        "cases": ["S04-OBS-01", "S05-HOST-01", "S-B0-06-04", "S-B0-06-05", "S-B0-06-13"],
         "effect": "Voice activity recipient identity."
       },
       {
         "positions": ["102:21", "107:28"],
         "classification": "behaviour",
-        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S05-HOST-01"],
+        "cases": ["S06-LIST-01", "S06-BOUNDS-01", "S05-HOST-01", "S-B0-06-07"],
         "effect": "Host-only publication and withdrawal."
       },
       {
         "positions": ["111:22", "127:13", "128:10"],
         "classification": "behaviour",
-        "cases": ["S04-OBS-01", "P01-WIRE-01", "P01-CROSS-01", "S04-DISCONNECT-01"],
+        "cases": ["S04-OBS-01", "P01-WIRE-01", "P01-CROSS-01", "S04-DISCONNECT-01", "S-B0-06-04", "S-B0-06-05", "S-B0-06-14"],
         "effect": "Peer signals, fresh sockets, observer destinations and field filtering."
       }
     ],
@@ -287,14 +287,14 @@
       {
         "positions": ["7:1", "14:1", "21:3", "25:3"],
         "classification": "behaviour",
-        "cases": ["S08-ALLOCATE-01", "S08-INDEPENDENT-01", "S-B0-07-02"],
+        "cases": ["S08-ALLOCATE-01", "S08-INDEPENDENT-01", "S-B0-07-02", "S-B0-07-01"],
         "effect": "Allocation lifetime and tuple reuse."
       },
       {
         "positions": ["33:1", "38:50", "44:46", "51:4"],
         "classification": "behaviour",
-        "cases": ["S08-ALLOCATE-01", "S09-CHANNEL-01", "S-B0-09-02"],
-        "effect": "Overlapping allocation requests preserve the same endpoint. An in-flight duplicate may be discarded, a retransmission may produce another identical response."
+        "cases": ["S08-ALLOCATE-01", "S09-CHANNEL-01", "S-B0-09-02", "S-B0-09-01"],
+        "effect": "Overlapping allocation requests preserve the same endpoint. An in-flight duplicate may be discarded, a retransmission may produce another identical response. Matching retries retain peer permissions. A conflicting transaction or user receives 437."
       },
       {
         "positions": ["55:4"],
@@ -313,7 +313,7 @@
       {
         "positions": ["9:1", "24:38", "34:1", "69:1", "71:41", "74:19"],
         "classification": "behaviour",
-        "cases": ["S09-CHANNEL-01", "S09-RETURN-01", "S10-SAME-01", "S10-SPLIT-01"],
+        "cases": ["S09-CHANNEL-01", "S09-RETURN-01", "S10-SAME-01", "S10-SPLIT-01", "S-B0-08-02"],
         "effect": "Binding, rejection, renewal and retirement."
       },
       {
@@ -339,7 +339,7 @@
       {
         "positions": ["22:1", "26:1", "32:1", "44:1", "47:21", "47:34"],
         "classification": "behaviour",
-        "cases": ["S09-CHANNEL-01", "S10-SAME-01", "S10-SPLIT-01", "S-B0-08-06"],
+        "cases": ["S09-CHANNEL-01", "S10-SAME-01", "S10-SPLIT-01", "S-B0-08-06", "S-B0-08-04"],
         "effect": "Endpoint checks, padding and direct or worker forwarding."
       },
       {
@@ -351,7 +351,7 @@
       {
         "positions": ["67:1", "70:34", "70:50"],
         "classification": "behaviour",
-        "cases": ["S09-RETURN-01", "S09-CHANNEL-01", "S-B0-08-05"],
+        "cases": ["S09-RETURN-01", "S09-CHANNEL-01", "S-B0-08-05", "S-B0-08-04"],
         "effect": "Return channel and ordinary UDP forwarding."
       }
     ],
@@ -359,14 +359,14 @@
       {
         "positions": ["10:2", "18:2", "21:2", "28:2", "34:2", "46:2"],
         "classification": "behaviour",
-        "cases": ["S05-ID-01", "S04-DISCONNECT-01"],
+        "cases": ["S05-ID-01", "S04-DISCONNECT-01", "S-B0-06-04", "S-B0-06-05", "S-B0-06-12", "S-B0-06-13"],
         "effect": "Identity, rejoin, room counts and rosters."
       },
       {
         "positions": ["24:2", "54:2", "62:2", "73:2"],
         "classification": "behaviour",
-        "cases": ["S05-HOST-01", "S06-LIST-01", "S04-DISCONNECT-01"],
-        "effect": "Claims, host departure and publication rights."
+        "cases": ["S05-HOST-01", "S06-LIST-01", "S04-DISCONNECT-01", "S-B0-06-04", "S-B0-06-05", "S-B0-06-07", "S-B0-06-13", "S-B0-06-15"],
+        "effect": "Claims, roster changes on departure, host loss and publication rights."
       }
     ],
     "src/voiceSocket.ts": [

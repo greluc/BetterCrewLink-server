@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { readInputs, checkReport, profile, verifyFiles } from './inputs.mjs';
 
@@ -48,5 +49,35 @@ test('reject missing configuration, close, diagnostic and reserve observations i
 	for (const id of ['S03-LEVEL-01', 'S03-ADDRESS-01', 'S07-CLOSE-01', 'S08-RESERVE-01', 'S09-SEND-01', 'S10-SEND-01']) {
 		const results = sample.results.filter(row => row.id !== id);
 		assert.throws(() => checkReport({ ...sample, results }, reference), new RegExp('Missing results ' + id));
+	}
+});
+
+function verifyAssignments(map) {
+	const active = reference.cases.filter(row => row.scope !== 'excluded-mobile').map(row => row.id);
+	const assigned = new Set();
+	for (const groups of Object.values(map.files)) {
+		for (const { classification, cases, positions } of groups) {
+			if (!['behaviour', 'internal-support'].includes(classification)) {
+				assert.deepEqual(cases, [], 'Cases on an excluded group');
+				continue;
+			}
+			assert.equal(new Set(cases).size, cases.length, 'Duplicate case within a source group');
+			if (positions.length) for (const id of cases) assigned.add(id);
+		}
+	}
+	assert.equal(map.source, reference.product);
+	assert.equal(active.length, 75);
+	assert.deepEqual([...assigned].sort(), active.sort(), 'Active server case assignments');
+}
+
+test('each active server case has a function group, including legacy cases with field observations', () => {
+	const map = JSON.parse(readFileSync(new URL('../tests/parity/source-map.json', import.meta.url), 'utf8'));
+	verifyAssignments(map);
+	for (const id of ['S-B0-04-02', 'S-B0-06-05', 'S10-SEND-01']) {
+		const edited = structuredClone(map);
+		for (const group of Object.values(edited.files).flat()) {
+			group.cases = group.cases.filter(item => item !== id);
+		}
+		assert.throws(() => verifyAssignments(edited), /Active server case assignments/);
 	}
 });
