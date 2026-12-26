@@ -36,7 +36,7 @@ jobs:
           test "$(node -p process.arch)" = "${{ matrix.node_arch }}"
           test "$(dpkg --print-architecture)" = "${{ matrix.platform }}"
           node reference/check.mjs
-          node --test reference/controls.mjs
+          node --test reference/controls.mjs reference/coverage/controls.mjs
           npm install --prefix "$RUNNER_TEMP/tool" --ignore-scripts --no-audit --no-fund yarn@1.22.22
           export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
           yarn install --frozen-lockfile --non-interactive --ignore-scripts
@@ -47,6 +47,8 @@ jobs:
             --test-reporter=./tests/parity/verify.mjs --test-reporter-destination="$RUNNER_TEMP/server.json" \
             'tests/*.test.cjs' 'tests/parity/*.test.cjs' tests/parity/tls.cjs
           node reference/check.mjs "$RUNNER_TEMP/server.json"
+      - name: Collect per-case V8 ranges
+        run: node reference/coverage/run.mjs "$RUNNER_TEMP/ranges.json"
       - name: Exercise the final non-root image without external networking
         run: |
           docker build --platform linux/${{ matrix.platform }} --iidfile "$RUNNER_TEMP/image" .
@@ -82,6 +84,7 @@ jobs:
           name: server-${{ matrix.platform }}-${{ github.sha }}
           path: |
             ${{ runner.temp }}/server.json
+            ${{ runner.temp }}/ranges.json
             ${{ runner.temp }}/image
             ${{ runner.temp }}/driver
             ${{ runner.temp }}/image-host.tap

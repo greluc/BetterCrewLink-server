@@ -1,0 +1,259 @@
+[
+  {
+    "direct": [
+      "dist/directoryRoutes.js",
+      "dist/interfaces/gameState.js",
+      "dist/lobbyDirectory.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-01-01",
+      "S-B0-01-02"
+    ]
+  },
+  {
+    "direct": [
+      "dist/https.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-02-01"
+    ]
+  },
+  {
+    "direct": [
+      "dist/localRelay.js",
+      "dist/relayBatch.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-03-01",
+      "S-B0-03-02",
+      "S-B0-03-03",
+      "S-B0-03-04"
+    ]
+  },
+  {
+    "direct": [
+      "dist/localRelay.js",
+      "dist/peerConfig.js",
+      "dist/relayBatch.js",
+      "dist/relayPool.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-04-01",
+      "S-B0-04-02",
+      "S-B0-04-03",
+      "S-B0-04-04",
+      "S-B0-04-05",
+      "S-B0-04-06",
+      "S03-LEVEL-01",
+      "S03-ADDRESS-01"
+    ]
+  },
+  {
+    "direct": [
+      "dist/localRelay.js",
+      "dist/relayBatch.js",
+      "dist/relayPool.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-05-01"
+    ]
+  },
+  {
+    "direct": [
+      "dist/localRelay.js",
+      "dist/relayBatch.js",
+      "dist/relayPool.js",
+      "dist/relayWorker.js",
+      "dist/turnAllocations.js",
+      "dist/turnChannels.js",
+      "dist/turnDatagrams.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-05-02"
+    ]
+  },
+  {
+    "direct": [
+      "dist/interfaces/gameState.js",
+      "dist/lobbyDirectory.js",
+      "dist/mobileSessions.js",
+      "dist/protocol/events.js",
+      "dist/protocol/mobileFrame.js",
+      "dist/protocol/peerSignal.js",
+      "dist/signaling.js",
+      "dist/voiceLobby.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-06-01",
+      "S-B0-06-02",
+      "S-B0-06-03",
+      "S-B0-06-04",
+      "S-B0-06-05",
+      "S-B0-06-06",
+      "S-B0-06-07",
+      "S-B0-06-08",
+      "S-B0-06-09",
+      "S-B0-06-10",
+      "S-B0-06-11",
+      "S-B0-06-12",
+      "S-B0-06-13",
+      "S-B0-06-14",
+      "S-B0-06-15"
+    ]
+  },
+  {
+    "direct": [
+      "dist/turnAllocations.js",
+      "dist/turnChannels.js",
+      "dist/turnDatagrams.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-07-01",
+      "S-B0-07-02",
+      "S-B0-09-01",
+      "S-B0-09-02"
+    ]
+  },
+  {
+    "direct": [
+      "dist/localRelay.js",
+      "dist/relayBatch.js",
+      "dist/turnAllocations.js",
+      "dist/turnChannels.js",
+      "dist/turnDatagrams.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S-B0-08-01",
+      "S-B0-08-02",
+      "S-B0-08-03",
+      "S-B0-08-04",
+      "S-B0-08-05",
+      "S-B0-08-06",
+      "S08-RESERVE-01",
+      "S09-SEND-01",
+      "S10-SEND-01"
+    ]
+  },
+  {
+    "direct": [],
+    "isolated": [
+      "dist/directoryRoutes.js",
+      "dist/https.js",
+      "dist/index.js",
+      "dist/interfaces/gameState.js",
+      "dist/lobbyDirectory.js",
+      "dist/localRelay.js",
+      "dist/mobileSessions.js",
+      "dist/peerConfig.js",
+      "dist/protocol/events.js",
+      "dist/protocol/mobileFrame.js",
+      "dist/protocol/peerSignal.js",
+      "dist/relayBatch.js",
+      "dist/relayPool.js",
+      "dist/relayWorker.js",
+      "dist/signaling.js",
+      "dist/turnAllocations.js",
+      "dist/turnChannels.js",
+      "dist/turnDatagrams.js",
+      "dist/voiceLobby.js"
+    ],
+    "ids": [
+      "S07-CLOSE-01",
+      "S07-LEASE-01",
+      "S07-BIND-01",
+      "S08-ALLOCATE-01",
+      "S09-CHANNEL-01",
+      "S10-SAME-01",
+      "S10-SPLIT-01",
+      "S08-INDEPENDENT-01",
+      "S09-RETURN-01"
+    ]
+  },
+  {
+    "direct": [],
+    "isolated": [
+      "dist/directoryRoutes.js",
+      "dist/https.js",
+      "dist/index.js",
+      "dist/interfaces/gameState.js",
+      "dist/lobbyDirectory.js",
+      "dist/localRelay.js",
+      "dist/mobileSessions.js",
+      "dist/peerConfig.js",
+      "dist/protocol/events.js",
+      "dist/protocol/mobileFrame.js",
+      "dist/protocol/peerSignal.js",
+      "dist/relayBatch.js",
+      "dist/relayPool.js",
+      "dist/signaling.js",
+      "dist/voiceLobby.js"
+    ],
+    "ids": [
+      "S03-MISSING-01",
+      "S03-PARTIAL-01",
+      "S03-EMPTY-01",
+      "S03-PTIME-DEFAULT",
+      "S03-PTIME-20",
+      "S03-PTIME-40",
+      "S06-LIST-01",
+      "S06-BOUNDS-01",
+      "S05-HOST-01",
+      "S05-ID-01",
+      "S04-DISCONNECT-01",
+      "S07-POLICY-01",
+      "S01-START-01",
+      "S01-FLAGS-01",
+      "S01-PROXY-01",
+      "S02-PAGES-01",
+      "S02-TLS-01",
+      "P01-WIRE-01",
+      "S04-OBS-01",
+      "S04-UPGRADE-01",
+      "S04-JOIN-01",
+      "P02-PROBE-01",
+      "S04-NAMESPACE-01",
+      "S04-EIO3-01",
+      "P01-CROSS-01"
+    ]
+  },
+  {
+    "direct": [],
+    "isolated": [
+      "dist/directoryRoutes.js",
+      "dist/index.js",
+      "dist/interfaces/gameState.js",
+      "dist/lobbyDirectory.js",
+      "dist/localRelay.js",
+      "dist/mobileSessions.js",
+      "dist/peerConfig.js",
+      "dist/protocol/events.js",
+      "dist/protocol/mobileFrame.js",
+      "dist/protocol/peerSignal.js",
+      "dist/relayBatch.js",
+      "dist/relayPool.js",
+      "dist/signaling.js",
+      "dist/voiceLobby.js"
+    ],
+    "ids": [
+      "S03-REJECT-01"
+    ]
+  },
+  {
+    "direct": [
+      "dist/relayPool.js"
+    ],
+    "isolated": [],
+    "ids": [
+      "S07-SAMPLE-01"
+    ]
+  }
+]
