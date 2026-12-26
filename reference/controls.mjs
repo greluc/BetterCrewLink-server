@@ -20,6 +20,8 @@ test('reject changed, missing and additional reference inputs', () => {
 	for (const file of ['src/index.ts', 'views/index.pug', 'public/home.css', 'tests/parity/lib/session.cjs',
 		'tests/parity/lib/server.cjs', 'tests/parity/lib/loopback.cjs', 'tests/parity/lib/coverage.cjs',
 		'tests/parity/drain.test.cjs', 'tests/parity/lib/drain.cjs',
+		'tests/parity/order/capture.mjs', 'tests/parity/order/check.mjs',
+		'tests/parity/order/controls.mjs', 'tests/parity/order/result.mjs',
 		'tests/parity/config.test.cjs', 'tests/parity/close.test.cjs', 'tests/parity/adapters.test.cjs', 'tests/parity/source-map.json',
 		'tests/parity/baseline/legacy.json', 'tests/parity/baseline/additional.json', 'yarn.lock']) {
 		const edited = { ...reference.files, [file]: 'modified' };

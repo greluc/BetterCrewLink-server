@@ -47,6 +47,11 @@ jobs:
             --test-reporter=./tests/parity/verify.mjs --test-reporter-destination="$RUNNER_TEMP/server.json" \
             'tests/*.test.cjs' 'tests/parity/*.test.cjs' tests/parity/tls.cjs
           node reference/check.mjs "$RUNNER_TEMP/server.json"
+      - name: Record paired relay arrival order
+        run: |
+          export BCL_ORDER_REPORT="$RUNNER_TEMP/order.json"
+          node --test tests/parity/order/controls.mjs tests/parity/order/capture.mjs
+          node tests/parity/order/check.mjs "$BCL_ORDER_REPORT" --observe
       - name: Collect per-case V8 ranges
         run: node reference/coverage/run.mjs "$RUNNER_TEMP/ranges.json"
       - name: Exercise the final non-root image without external networking
@@ -85,6 +90,7 @@ jobs:
           path: |
             ${{ runner.temp }}/server.json
             ${{ runner.temp }}/ranges.json
+            ${{ runner.temp }}/order.json
             ${{ runner.temp }}/image
             ${{ runner.temp }}/driver
             ${{ runner.temp }}/image-host.tap

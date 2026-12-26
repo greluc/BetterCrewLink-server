@@ -177,3 +177,24 @@ Compare the JavaScript and source map hashes before mapping or combining capture
 
 The image smoke check runs without published ports. The report records test execution
 and the image ID separately. The two jobs do not publish an image or approve a release.
+
+## Paired relay arrivals
+
+Run the supplemental order capture after compilation. The original pool receives
+two frames per pair without an intervening wait. One and two workers use the same
+payloads, channels and padding. The five size pairs cover both sides of the
+4,082-byte worker payload limit and the opposite send order.
+
+```powershell
+$env:BCL_ORDER_REPORT = Join-Path $env:RUNNER_TEMP 'order.json'
+node --test tests/parity/order/controls.mjs tests/parity/order/capture.mjs
+node tests/parity/order/check.mjs $env:BCL_ORDER_REPORT
+```
+
+Use a fresh output path for each run. The report retains the arrival order, digest,
+channel and length for every frame. Pair indices start at zero. The first list in
+`inverted` covers one worker and the second covers two. Loss, duplication, altered
+bytes and wrong channels fail capture. The separate strict check exits with code 1
+for any inversion. CI uses `--observe` to emit an explicit warning and retain the
+measured BCL result alongside the 82 cases. An `ordered` value of `false` remains
+a failed ordering requirement even if the capture job succeeds.
