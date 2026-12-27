@@ -57,6 +57,11 @@ jobs:
           export BCL_FLOW_REPORT="$RUNNER_TEMP/flow.json"
           node --test tests/parity/flow/controls.mjs tests/parity/flow/capture.mjs
           test -s "$BCL_FLOW_REPORT"
+      - name: Verify bidirectional delivery across allocation renewals
+        run: |
+          export BCL_RENEWAL_REPORT="$RUNNER_TEMP/renewal.json"
+          node --test tests/parity/renewal/controls.mjs tests/parity/renewal/capture.mjs
+          test -s "$BCL_RENEWAL_REPORT"
       - name: Record paired relay arrival order
         run: |
           export BCL_ORDER_REPORT="$RUNNER_TEMP/order.json"
@@ -114,6 +119,7 @@ jobs:
             ${{ runner.temp }}/edges.json
             ${{ runner.temp }}/transport.json
             ${{ runner.temp }}/flow.json
+            ${{ runner.temp }}/renewal.json
             ${{ runner.temp }}/order.json
             ${{ runner.temp }}/delivery.json
             ${{ runner.temp }}/image
