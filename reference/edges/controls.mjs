@@ -1,3 +1,4 @@
+import { verifyMeasurements } from './evidence.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { compare, variant, verify } from './verify.mjs';
@@ -60,4 +61,31 @@ test('rejects insensitive answers and inconsistent repeats', () => {
 		{ changed: [] },
 	])
 		assert.throws(() => verify([record], { ...batch, ...patch }), assert.AssertionError);
+});
+
+test('requires a separate active capture and the matching reply for each input', () => {
+	const path = 'dist/example.js';
+	const modules = { [path]: { length: 20 }, 'dist/other.js': { length: 20 } };
+	const sample = { path, isolated: false, blocks: [['', true, [[0, 20, 1]]]] };
+	const captured = [sample];
+	const runs = { original: captured, changed: captured, repeat: captured };
+	const single = { ...expected[0], captures: captured };
+	const check = (rows, phases = runs) =>
+		verifyMeasurements('signal', [{ ...record, source: 'src/example.ts:1' }], batch, phases, rows, modules);
+	check([single]);
+	for (const rows of [
+		[],
+		[single, single],
+		[{ ...single, id: 'other' }],
+		[{ ...single, output: {} }],
+		[{ ...single, captures: [] }],
+		...[
+			{ isolated: true },
+			{ path: 'dist/other.js' },
+			{ blocks: [['', true, [[0, 20, 0]]]] },
+			{ blocks: [['', true, [[0, 21, 1]]]] },
+		].map((patch) => [{ ...single, captures: [{ ...sample, ...patch }] }]),
+	])
+		assert.throws(() => check(rows), assert.AssertionError);
+	assert.throws(() => check([single], { ...runs, changed: [] }), assert.AssertionError);
 });

@@ -5,6 +5,7 @@ const capture = process.env.NODE_V8_COVERAGE ? require('./coverage.cjs') : undef
 const listen = Server.prototype.listen;
 Server.prototype.listen = function (port, ready) {
 	Server.prototype.listen = listen;
+	const observePort = process.env.BCL_OBSERVE_PORT === '1';
 	this.once('listening', () => {
 		process.once('message', async (command) => {
 			if (capture) await capture();
@@ -12,7 +13,8 @@ Server.prototype.listen = function (port, ready) {
 			else if (command === 'capture' && capture) process.send('captured');
 			else throw new Error('Unsupported fixture command');
 		});
-		process.send(this.address());
+		const address = this.address();
+		process.send(observePort ? { ...address, requestedPort: port } : address);
 	});
-	return listen.call(this, port, '127.0.0.1', ready);
+	return listen.call(this, observePort ? 0 : port, '127.0.0.1', ready);
 };

@@ -64,6 +64,7 @@ async function launch(t, options) {
 			TEMP: dir, TMP: dir, TMPDIR: dir, SystemRoot: process.env.SystemRoot,
 			HOSTNAME: loopback, PORT: '0',
 			...options.env,
+			BCL_OBSERVE_PORT: options.observePort ? '1' : undefined,
 			NODE_V8_COVERAGE: coverage || '',
 		},
 	});
