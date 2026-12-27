@@ -8,7 +8,7 @@ import process from 'node:process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const canonical = bytes => bytes.toString('utf8').replaceAll('\r\n', '\n');
-const pinned = 'f8b8ea06d631857de44f7b365a2bf019f3dcc48c5b0c701ca3cca605addb85d0';
+const pinned = 'f51e00180f0cebbbf7ba411a339b979e4acff380dd33cac6e03d2e0754df704d';
 const manifest = canonical(readFileSync(new URL('./b0.json', import.meta.url)));
 assert.equal(sha256(manifest), pinned, 'Unreviewed reference lock');
 const lock = JSON.parse(manifest);
@@ -19,7 +19,7 @@ function inputNames() {
 		'package.json', 'tsconfig.json', 'tsconfig.protocol.json', 'yarn.lock',
 		'reference/check.mjs', 'reference/controls.mjs',
 	];
-	for (const tree of ['reference/coverage', 'src', 'tests', 'types', 'config', 'public', 'views']) {
+	for (const tree of ['reference/coverage', 'reference/edges', 'src', 'tests', 'types', 'config', 'public', 'views']) {
 		for (const file of readdirSync(join(root, tree), { recursive: true, withFileTypes: true })) {
 			if (file.isDirectory()) continue;
 			assert.ok(file.isFile(), 'Unexpected input type in ' + tree);

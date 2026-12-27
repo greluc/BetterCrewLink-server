@@ -58,6 +58,11 @@ jobs:
           node --test tests/parity/delivery/capture.mjs
           node --test tests/parity/delivery/controls.mjs
           node tests/parity/delivery/check.mjs "$BCL_DELIVERY_REPORT" --observe
+      - name: Compare paired server inputs and record V8 ranges
+        run: |
+          node --test reference/edges/controls.mjs
+          node reference/edges/run.mjs "$RUNNER_TEMP/edges.json"
+          node reference/edges/check.mjs "$RUNNER_TEMP/edges.json"
       - name: Collect per-case V8 ranges
         run: node reference/coverage/run.mjs "$RUNNER_TEMP/ranges.json"
       - name: Exercise the final non-root image without external networking
@@ -96,6 +101,7 @@ jobs:
           path: |
             ${{ runner.temp }}/server.json
             ${{ runner.temp }}/ranges.json
+            ${{ runner.temp }}/edges.json
             ${{ runner.temp }}/order.json
             ${{ runner.temp }}/delivery.json
             ${{ runner.temp }}/image

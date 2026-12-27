@@ -45,6 +45,36 @@ Combine all matching `bcl-reference-*/dist/*.js` entries for the case. A startup
 can end before the workers respond. Verify which scripts each report actually contains.
 The legacy suite also exercises paths outside the port scope. Keep them out of parity totals.
 
+## Additional paired inputs
+
+Use a compiled test checkout without a local `config/peerConfig.yml`. Set `$edges`
+to a new JSON file in the task directory. The regular reference report keeps
+its 82 identities. The supplement exercises 81 additional cases in four groups.
+
+```powershell
+node --test reference/edges/controls.mjs
+node reference/edges/run.mjs $edges
+node reference/edges/check.mjs $edges
+```
+
+The signaling group starts a fresh Socket.IO server on IPv4 loopback. Its
+relay assignment is a deterministic provider. Timestamps are checked against
+the publication window and socket IDs are matched to the sending role.
+The lobby group uses in-memory room and browser adapters. A missing host
+identifier is a direct component input. Configuration and candidate parsing
+use synthetic data. Missing packet duration is represented by `null`.
+The channel group uses a controlled timer and local message ports. It checks
+expiry, renewal, close, replacement bindings and the eight-worker boundary.
+
+Each variation changes one input. An independent process repeats the combined
+batch in reverse order with new IDs. V8 ranges are recorded by group and phase.
+Only positive counts at identical compiled offsets establish exact range hits.
+Keep the reviewed report and commit together. Give an independent implementation
+only the `requests` array in order. Collect one `{id, output}` object per line
+and run `node reference/edges/check.mjs $edges $answers` on the original test
+platform with the same revision metadata. Without the second file the command
+checks the reference alone.
+
 ## Public observations
 
 | Case family | Fixture and independent expectation |

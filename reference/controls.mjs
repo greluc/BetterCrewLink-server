@@ -17,7 +17,9 @@ test('accept the full reviewed case set in any completion order', () => {
 });
 
 test('reject changed, missing and additional reference inputs', () => {
-	for (const file of ['src/index.ts', 'views/index.pug', 'public/home.css', 'tests/parity/lib/session.cjs',
+	for (const file of ['reference/coverage/capture.mjs', 'reference/edges/catalogue.mjs',
+		'reference/edges/signal/index.mjs', 'reference/edges/lobby/vectors.mjs', 'reference/edges/config/config.mjs',
+		'reference/edges/channel/timeline.mjs', 'reference/edges/verify.mjs', 'src/index.ts', 'views/index.pug', 'public/home.css', 'tests/parity/lib/session.cjs',
 		'tests/parity/lib/server.cjs', 'tests/parity/lib/loopback.cjs', 'tests/parity/lib/coverage.cjs',
 		'tests/parity/drain.test.cjs', 'tests/parity/lib/drain.cjs',
 		'tests/parity/delivery/capture.mjs', 'tests/parity/delivery/check.mjs',
