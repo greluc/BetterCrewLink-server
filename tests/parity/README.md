@@ -49,7 +49,7 @@ The legacy suite also exercises paths outside the port scope. Keep them out of p
 
 Use a compiled test checkout without a local `config/peerConfig.yml`. Set `$edges`
 to a new JSON file in the task directory. The regular reference report keeps
-its 82 identities. The supplement exercises 133 additional cases in nine groups.
+its 82 identities. The supplement exercises 163 additional cases in thirteen groups.
 
 ```powershell
 node --test reference/edges/controls.mjs
@@ -67,10 +67,17 @@ The channel group uses a controlled timer and local message ports. It checks
 expiry, renewal, close, replacement bindings and the eight-worker boundary.
 Allocation tests advance a controlled clock and observe timer disposal.
 Datagrams use in-memory sockets. Lifecycle cases compare delivery before and
-after release, expiry or replacement and check the new binding separately. Pool tests start local workers, reserve
-loopback ports and verify reuse after a bind error. Startup tests observe
+after release, expiry or replacement and check the new binding separately.
+Pool tests start local workers, reserve loopback ports and verify reuse after a bind error. Startup tests observe
 the requested ports and redirect listeners to free loopback ports before
 making HTTP, HTTPS and Socket.IO requests against isolated server copies.
+
+Eleven field pairs exercise listings, roster identity and configuration.
+The room, wire and features groups add nineteen pairs over loopback. They
+observe delivery per recipient, probe replies and the effect of gameinfo
+on the room. A submitted listing ID and a gameinfo version are explicit
+invariants. Both require positive controls. Capability and listing metadata
+in these replies describe the reference server.
 
 Each variation changes one input. An independent process repeats the combined
 batch in reverse order with new IDs. V8 ranges are recorded by group and phase.

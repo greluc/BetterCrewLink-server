@@ -89,3 +89,28 @@ test('requires a separate active capture and the matching reply for each input',
 		assert.throws(() => check(rows), assert.AssertionError);
 	assert.throws(() => check([single], { ...runs, changed: [] }), assert.AssertionError);
 });
+
+test('requires the stated second answer even if a wrong answer repeats consistently', () => {
+	const alternative = { input: { list: [1], flag: true }, expected: changed[0].output };
+	const pair = { ...record, field: 'Listing/title', alternative };
+	verify([pair], batch);
+	const wrong = { ...pair, alternative: { ...alternative, expected: { rows: [99] } } };
+	assert.throws(() => verify([wrong], batch), assert.AssertionError);
+});
+test('only an explicit invariant with two expectations may have identical replies', () => {
+	const invariant = {
+		...record,
+		field: 'Listing/id',
+		invariant: true,
+		alternative: { input: { list: [1], flag: true }, expected: record.vector.expected },
+	};
+	const same = {
+		original: expected,
+		changed: [{ ...changed[0], output: expected[0].output }],
+		repeat: batch.repeat.map((r) => ({ ...r, output: expected[0].output })),
+	};
+	verify([invariant], same);
+	assert.throws(() => verify([{ ...invariant, invariant: false }], same), assert.AssertionError);
+	assert.throws(() => verify([{ ...record, invariant: true }], same), assert.AssertionError);
+	assert.throws(() => verify([invariant], batch), assert.AssertionError);
+});

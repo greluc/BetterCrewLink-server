@@ -12,6 +12,10 @@ export const groups = [
 	'pool',
 	'startup',
 	'lifecycle',
+	'fields',
+	'features',
+	'room',
+	'wire',
 ];
 export async function catalogue(group) {
 	assert.ok(groups.includes(group));
@@ -24,7 +28,16 @@ export async function catalogue(group) {
 		assert.deepEqual(vector, JSON.parse(JSON.stringify(vector)));
 		return { id, operation, input: structuredClone(vector.input) };
 	});
-	const changed = original.map((row) => variant(row, vary));
+	const changed = original.map((row, i) => {
+		const { field, alternative } = cases[i];
+		if (vary) return variant(row, vary);
+		assert.match(field, /^[A-Za-z]+\/[A-Za-z_]+$/);
+		assert.deepEqual(Object.keys(alternative).sort(), ['expected', 'input']);
+		assert.deepEqual(alternative, JSON.parse(JSON.stringify(alternative)));
+		return variant(row, (copy) => {
+			copy.input = structuredClone(alternative.input);
+		});
+	});
 	return { cases, original, changed, execute };
 }
 

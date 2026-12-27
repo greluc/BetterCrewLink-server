@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { createServer } from 'node:http';
+import { withServer } from '../fixture.mjs';
 import { session, open, fence } from '../../../tests/parity/lib/session.cjs';
 export { cases } from './vectors.mjs';
 export function vary({ operation, input }) {
@@ -67,8 +67,6 @@ async function identify(scope, url, server, { event, clientId }) {
 }
 
 export async function execute({ operation, input }) {
-	const { createSignalingServer } = await import('../../../dist/signaling.js');
-	const http = createServer();
 	const leases = { acquired: 0, released: 0 };
 	const relay = input.relay
 		? {
@@ -83,31 +81,26 @@ export async function execute({ operation, input }) {
 				},
 			}
 		: undefined;
-	const server = createSignalingServer(http, { forceRelayOnly: false, iceServers: [] }, relay);
-	const cleanup = [];
-	try {
-		http.listen(0, '127.0.0.1');
-		await once(http, 'listening');
-		const url = 'http://127.0.0.1:' + http.address().port;
-		const scope = { after: (fn) => cleanup.push(fn) };
-		if (operation === 'voice.identity') return await identify(scope, url, server, input);
-		if (operation === 'voice.config') {
-			const { socket, events } = await open(scope, url);
-			await fence(socket);
-			assert.equal(events.length, 1);
-			assert.equal(events[0][0], 'clientPeerConfig');
-			const remote = server.io.sockets.sockets.get(socket.id);
-			const ended = once(remote, 'disconnect', { signal: AbortSignal.timeout(5000) });
-			socket.close();
-			await ended;
-			return { config: events[0][1], ...leases };
-		}
-		const room = await session(scope, url, ['sender', 'receiver', 'watcher']);
-		if (operation === 'voice.delivery') return await deliver(room, server, input);
-		if (operation === 'voice.publication') return await publish(room, server, input);
-		throw new Error(operation);
-	} finally {
-		for (const close of cleanup) close();
-		await server.io.close();
-	}
+	return withServer(
+		{ forceRelayOnly: false, iceServers: [] },
+		async (scope, url, server) => {
+			if (operation === 'voice.identity') return await identify(scope, url, server, input);
+			if (operation === 'voice.config') {
+				const { socket, events } = await open(scope, url);
+				await fence(socket);
+				assert.equal(events.length, 1);
+				assert.equal(events[0][0], 'clientPeerConfig');
+				const remote = server.io.sockets.sockets.get(socket.id);
+				const ended = once(remote, 'disconnect', { signal: AbortSignal.timeout(5000) });
+				socket.close();
+				await ended;
+				return { config: events[0][1], ...leases };
+			}
+			const room = await session(scope, url, ['sender', 'receiver', 'watcher']);
+			if (operation === 'voice.delivery') return await deliver(room, server, input);
+			if (operation === 'voice.publication') return await publish(room, server, input);
+			throw new Error(operation);
+		},
+		relay
+	);
 }

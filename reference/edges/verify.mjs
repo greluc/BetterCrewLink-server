@@ -40,7 +40,12 @@ export function verify(cases, { original, changed, repeat }) {
 	for (const [i, row] of changed.entries()) {
 		assert.deepEqual(Object.keys(row).sort(), ['id', 'output']);
 		assert.equal(row.id, 'variant-' + cases[i].id);
-		assert.notDeepEqual(row.output, original[i].output, row.id);
+		const { alternative, invariant = false } = cases[i];
+		if (alternative) assert.deepEqual(row.output, alternative.expected, row.id);
+		if (invariant) {
+			assert.ok(alternative, row.id);
+			assert.deepEqual(row.output, original[i].output, row.id);
+		} else assert.notDeepEqual(row.output, original[i].output, row.id);
 	}
 	compare(opaque([...original, ...changed]), repeat);
 }
