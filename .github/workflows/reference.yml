@@ -52,6 +52,11 @@ jobs:
           export BCL_TRANSPORT_REPORT="$RUNNER_TEMP/transport.json"
           node --test tests/parity/transport/controls.mjs tests/parity/transport/capture.mjs
           test -s "$BCL_TRANSPORT_REPORT"
+      - name: Compare server flow responses in both orders
+        run: |
+          export BCL_FLOW_REPORT="$RUNNER_TEMP/flow.json"
+          node --test tests/parity/flow/controls.mjs tests/parity/flow/capture.mjs
+          test -s "$BCL_FLOW_REPORT"
       - name: Record paired relay arrival order
         run: |
           export BCL_ORDER_REPORT="$RUNNER_TEMP/order.json"
@@ -108,6 +113,7 @@ jobs:
             ${{ runner.temp }}/ranges.json
             ${{ runner.temp }}/edges.json
             ${{ runner.temp }}/transport.json
+            ${{ runner.temp }}/flow.json
             ${{ runner.temp }}/order.json
             ${{ runner.temp }}/delivery.json
             ${{ runner.temp }}/image

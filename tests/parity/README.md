@@ -292,3 +292,25 @@ disconnects after the replacement host publishes a listing, either in the
 original room or after switching rooms. Each run checks the recipients of
 roster and activity events, directory contents and the final connection
 counts. Socket identifiers are represented by participant roles.
+
+## Additional server flow comparisons
+
+Run both orders with Node 26 after compilation. Use a fresh report path.
+
+```powershell
+$env:BCL_FLOW_REPORT = Join-Path $env:RUNNER_TEMP 'flow.json'
+node --test tests/parity/flow/controls.mjs tests/parity/flow/capture.mjs
+```
+
+The 21 [vectors](flow/vectors.json) cover directory entries and transitions,
+voice activity, host changes, relay configuration and datagram completions.
+The adapter receives only the operation and its input. The comparison checks
+the entire ordered response. Each negative control substitutes another
+response from the same operation.
+
+The directory uses a controlled clock. Voice tests record server events at
+the socket boundary. The client handles those events in its own suite.
+Relay tests execute the compiled configuration, pool and worker logic with
+a simulated listener. Datagram tests complete pending sends in the specified
+order. These checks require no external services. Live listener and transport
+tests remain separate.
