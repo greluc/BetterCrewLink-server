@@ -2,7 +2,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { variant, verify } from './verify.mjs';
 
-export const groups = ['signal', 'lobby', 'config', 'channel', 'allocation', 'datagram', 'pool', 'startup'];
+export const groups = [
+	'signal',
+	'lobby',
+	'config',
+	'channel',
+	'allocation',
+	'datagram',
+	'pool',
+	'startup',
+	'lifecycle',
+];
 export async function catalogue(group) {
 	assert.ok(groups.includes(group));
 	const { cases, vary, execute } = await import('./' + group + '/index.mjs');

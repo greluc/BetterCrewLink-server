@@ -49,7 +49,7 @@ The legacy suite also exercises paths outside the port scope. Keep them out of p
 
 Use a compiled test checkout without a local `config/peerConfig.yml`. Set `$edges`
 to a new JSON file in the task directory. The regular reference report keeps
-its 82 identities. The supplement exercises 120 additional cases in eight groups.
+its 82 identities. The supplement exercises 133 additional cases in nine groups.
 
 ```powershell
 node --test reference/edges/controls.mjs
@@ -66,7 +66,8 @@ use synthetic data. Missing packet duration is represented by `null`.
 The channel group uses a controlled timer and local message ports. It checks
 expiry, renewal, close, replacement bindings and the eight-worker boundary.
 Allocation tests advance a controlled clock and observe timer disposal.
-Datagrams use in-memory sockets. Pool tests start local workers, reserve
+Datagrams use in-memory sockets. Lifecycle cases compare delivery before and
+after release, expiry or replacement and check the new binding separately. Pool tests start local workers, reserve
 loopback ports and verify reuse after a bind error. Startup tests observe
 the requested ports and redirect listeners to free loopback ports before
 making HTTP, HTTPS and Socket.IO requests against isolated server copies.
