@@ -47,6 +47,11 @@ jobs:
             --test-reporter=./tests/parity/verify.mjs --test-reporter-destination="$RUNNER_TEMP/server.json" \
             'tests/*.test.cjs' 'tests/parity/*.test.cjs' tests/parity/tls.cjs
           node reference/check.mjs "$RUNNER_TEMP/server.json"
+      - name: Compare HTTP and HTTPS and delayed room departures
+        run: |
+          export BCL_TRANSPORT_REPORT="$RUNNER_TEMP/transport.json"
+          node --test tests/parity/transport/controls.mjs tests/parity/transport/capture.mjs
+          test -s "$BCL_TRANSPORT_REPORT"
       - name: Record paired relay arrival order
         run: |
           export BCL_ORDER_REPORT="$RUNNER_TEMP/order.json"
@@ -102,6 +107,7 @@ jobs:
             ${{ runner.temp }}/server.json
             ${{ runner.temp }}/ranges.json
             ${{ runner.temp }}/edges.json
+            ${{ runner.temp }}/transport.json
             ${{ runner.temp }}/order.json
             ${{ runner.temp }}/delivery.json
             ${{ runner.temp }}/image

@@ -269,3 +269,26 @@ generations and observed order. The strict check separately requires send
 order and exits with code 1 on inversion. CI uses `--observe` to retain the
 report and warn about the inversion. These controlled local sequences
 measure routing behavior independently of distributed load tests.
+
+## HTTP and HTTPS with delayed room departures
+
+Run the following checks after compilation with the same temporary directory
+and OpenSSL setup. The capture starts isolated loopback listeners and uses
+fresh client connections for each scenario.
+
+```powershell
+$env:BCL_TRANSPORT_REPORT = Join-Path $env:RUNNER_TEMP 'transport.json'
+node --test tests/parity/transport/controls.mjs tests/parity/transport/capture.mjs
+```
+
+Use a fresh destination for each run. Each listener serves the same eight
+requests, including a missing page. The comparison checks the actual body
+length and records all headers. Dates, entity tags and response lengths can
+vary. The health endpoint reports its own protocol and uptime. The default
+homepage offers a desktop link only for a valid HTTPS origin.
+
+Two rooms share player and client numbers. The former host leaves or
+disconnects after the replacement host publishes a listing, either in the
+original room or after switching rooms. Each run checks the recipients of
+roster and activity events, directory contents and the final connection
+counts. Socket identifiers are represented by participant roles.
