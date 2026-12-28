@@ -8,7 +8,7 @@ import process from 'node:process';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const canonical = bytes => bytes.toString('utf8').replaceAll('\r\n', '\n');
-const pinned = 'f9a61ae712888286ffe8ca79ce47bf1a040a9b0940b4d3a49374f64349361c20';
+const pinned = '208e5a36c4893e2426f6f020cfa1b8ed5c4eef004242810686e029d6045c2141';
 const manifest = canonical(readFileSync(new URL('./b0.json', import.meta.url)));
 assert.equal(sha256(manifest), pinned, 'Unreviewed reference lock');
 const lock = JSON.parse(manifest);

@@ -57,6 +57,11 @@ jobs:
           export BCL_FLOW_REPORT="$RUNNER_TEMP/flow.json"
           node --test tests/parity/flow/controls.mjs tests/parity/flow/capture.mjs
           test -s "$BCL_FLOW_REPORT"
+      - name: Check host handoff and room isolation with ten clients
+        run: |
+          export BCL_ROOMS_REPORT="$RUNNER_TEMP/rooms.json"
+          node --test tests/parity/rooms/controls.mjs tests/parity/rooms/capture.mjs
+          test -s "$BCL_ROOMS_REPORT"
       - name: Verify bidirectional delivery across allocation renewals
         run: |
           export BCL_RENEWAL_REPORT="$RUNNER_TEMP/renewal.json"
@@ -122,6 +127,7 @@ jobs:
             ${{ runner.temp }}/transport.json
             ${{ runner.temp }}/flow.json
             ${{ runner.temp }}/renewal.json
+            ${{ runner.temp }}/rooms.json
             ${{ runner.temp }}/order.json
             ${{ runner.temp }}/delivery.json
             ${{ runner.temp }}/image
