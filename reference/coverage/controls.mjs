@@ -49,3 +49,35 @@ test('only one passing leaf can identify a capture', async () => {
 		await assert.rejects(collect(events));
 	}
 });
+
+test('each supplemental case executes a function in its own target module', async () => {
+	const { checkTarget } = await import('./supplement.mjs');
+	const path = 'dist/signaling.js';
+	const module = ['', true, [[0, 100, 1]]];
+	const active = ['listen', true, [[10, 90, 1]]];
+	const sample = { path, isolated: false, blocks: [module, active] };
+	checkTarget('ProtocolFlow.voice', [sample]);
+	for (const patch of [
+		{ path: 'dist/other.js' },
+		{ isolated: true },
+		{ blocks: [module] },
+		{ blocks: [module, ['listen', true, [[10, 90, 0]]]] },
+	]) assert.throws(() => checkTarget('ProtocolFlow.voice', [{ ...sample, ...patch }]), assert.AssertionError);
+	assert.throws(() => checkTarget('unknown', [sample]), assert.AssertionError);
+});
+
+test('invalid relay settings stop in the parser before pool startup', async () => {
+	const { checkTarget } = await import('./supplement.mjs');
+	const sample = (name, fn) => ({
+		path: 'dist/' + name + '.js',
+		isolated: false,
+		blocks: [['', true, [[0, 100, 1]]], [fn, true, [[20, 90, 1]]]],
+	});
+	const parser = sample('peerConfig', 'parsePeerConfig');
+	const pool = sample('relayPool', 'startRelayPool');
+	const check = (samples) => checkTarget('ProtocolFlow.relay', samples, { error: 'invalid' });
+	check([parser]);
+	assert.throws(() => check([pool]), assert.AssertionError);
+	assert.throws(() => check([parser, pool]), assert.AssertionError);
+	assert.throws(() => checkTarget('ProtocolFlow.relay', [parser], {}), assert.AssertionError);
+});

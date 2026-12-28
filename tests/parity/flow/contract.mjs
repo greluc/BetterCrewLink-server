@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const vectors = JSON.parse(readFileSync(new URL('./vectors.json', import.meta.url), 'utf8'));
 export const queries = vectors.map(({ id, operation, input }) => ({ id, operation, input }));
-const expected = vectors.map(({ id, expected: output }) => ({ id, output }));
+export const expected = vectors.map(({ id, expected: output }) => ({ id, output }));
 
 export function compare(answers, reversed) {
 	assert.equal(queries.length, 21);

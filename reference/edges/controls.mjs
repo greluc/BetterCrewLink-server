@@ -72,7 +72,10 @@ test('requires a separate active capture and the matching reply for each input',
 	const single = { ...expected[0], captures: captured };
 	const check = (rows, phases = runs) =>
 		verifyMeasurements('signal', [{ ...record, source: 'src/example.ts:1' }], batch, phases, rows, modules);
-	check([single]);
+	const alternative = { ...changed[0], captures: captured };
+	check([single, alternative]);
+	for (const rows of [[single], [alternative, single], [single, single], [single, { ...alternative, captures: [] }]])
+		assert.throws(() => check(rows), assert.AssertionError);
 	for (const rows of [
 		[],
 		[single, single],
@@ -86,8 +89,8 @@ test('requires a separate active capture and the matching reply for each input',
 			{ blocks: [['', true, [[0, 21, 1]]]] },
 		].map((patch) => [{ ...single, captures: [{ ...sample, ...patch }] }]),
 	])
-		assert.throws(() => check(rows), assert.AssertionError);
-	assert.throws(() => check([single], { ...runs, changed: [] }), assert.AssertionError);
+		assert.throws(() => check([...rows, alternative]), assert.AssertionError);
+	assert.throws(() => check([single, alternative], { ...runs, changed: [] }), assert.AssertionError);
 });
 
 test('requires the stated second answer even if a wrong answer repeats consistently', () => {

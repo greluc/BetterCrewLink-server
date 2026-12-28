@@ -23,11 +23,13 @@ for (const name of groups) {
 		batch[phase] = output;
 		phases[phase] = captures;
 	}
-	individual[name] = batch.original.map((row, i) => {
-		const { output, captures } = capture([child, name, 'original', String(i)], modules);
-		assert.deepEqual(output, [row], row.id);
-		return { ...output[0], captures };
-	});
+	individual[name] = ['original', 'changed'].flatMap((phase) =>
+		batch[phase].map((row, i) => {
+			const { output, captures } = capture([child, name, phase, String(i)], modules);
+			assert.deepEqual(output, [row], row.id);
+			return { ...row, captures };
+		})
+	);
 	verifyMeasurements(name, (await catalogue(name)).cases, batch, phases, individual[name], modules);
 	console.log(name, batch.original.length);
 }

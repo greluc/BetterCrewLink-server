@@ -8,7 +8,7 @@ const { original, changed, execute } = await catalogue(group);
 const queries = { original, changed, repeat: opaque([...original, ...changed]) }[phase];
 assert.ok(!extra.length && Array.isArray(queries));
 if (index !== undefined)
-	assert.ok(phase === 'original' && /^(0|[1-9]\d*)$/.test(index) && Number(index) < queries.length);
+	assert.ok(phase !== 'repeat' && /^(0|[1-9]\d*)$/.test(index) && Number(index) < queries.length);
 const selected = index === undefined ? queries : [queries[Number(index)]];
 const rows = [];
 for (const { id, operation, input } of selected) {

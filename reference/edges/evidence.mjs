@@ -23,7 +23,10 @@ function target(name, { source }) {
 export function verifyMeasurements(name, cases, batch, runs, individual, modules) {
 	assert.deepEqual(Object.keys(runs), ['original', 'changed', 'repeat']);
 	assert.ok(Array.isArray(individual));
-	assert.equal(individual.length, cases.length);
+	const pairs = [...batch.original, ...batch.changed];
+	assert.equal(batch.original.length, cases.length);
+	assert.equal(batch.changed.length, cases.length);
+	assert.equal(individual.length, pairs.length);
 	const isolated = name === 'startup';
 	const paths = (samples) => samples.map((s) => s.path).sort();
 	for (const samples of Object.values(runs)) {
@@ -35,9 +38,10 @@ export function verifyMeasurements(name, cases, batch, runs, individual, modules
 				item.id
 			);
 	}
-	for (const [i, item] of cases.entries()) {
+	for (const [i, expected] of pairs.entries()) {
+		const item = cases[i % cases.length];
 		const { captures, ...row } = individual[i];
-		assert.deepEqual(row, batch.original[i], item.id);
+		assert.deepEqual(row, expected, expected.id);
 		validate(captures, modules, isolated);
 		assert.ok(
 			captures.some((s) => s.path === target(name, item)),
