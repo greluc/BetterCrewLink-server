@@ -36,7 +36,7 @@ jobs:
           test "$(node -p process.arch)" = "${{ matrix.node_arch }}"
           test "$(dpkg --print-architecture)" = "${{ matrix.platform }}"
           node reference/check.mjs
-          node --test reference/controls.mjs reference/coverage/controls.mjs
+          node --test tests/parity/image/controls.mjs reference/controls.mjs reference/coverage/controls.mjs
           npm install --prefix "$RUNNER_TEMP/tool" --ignore-scripts --no-audit --no-fund yarn@1.22.22
           export PATH="$RUNNER_TEMP/tool/node_modules/.bin:$PATH"
           yarn install --frozen-lockfile --non-interactive --ignore-scripts
@@ -89,7 +89,8 @@ jobs:
           driver="$(cat "$RUNNER_TEMP/driver")"
           test "$(docker image inspect -f '{{.Architecture}}' "$driver")" = "${{ matrix.platform }}"
           printf 'iceServers: []\n' > "$RUNNER_TEMP/local.yml"
-          id="$(docker run --network none --read-only --cap-drop ALL --detach \
+          id="$(docker run --network none --init --read-only --cap-drop ALL --detach \
+            --pids-limit 128 --security-opt no-new-privileges \
             --mount "type=bind,src=$RUNNER_TEMP/local.yml,dst=/app/config/peerConfig.yml,readonly" "$image")"
           trap 'docker rm -f "$id" >/dev/null' EXIT
           ready() {
@@ -108,6 +109,7 @@ jobs:
           grep -E '^ok 1 - S05-HOST-01 ' "$RUNNER_TEMP/image-host.tap"
           grep -Fx '# pass 1' "$RUNNER_TEMP/image-host.tap"
           ready
+          node tests/parity/image/capture.mjs "$id" "$image" "$RUNNER_TEMP/lifecycle.json"
       - name: Retain the case report and image ID
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -125,5 +127,6 @@ jobs:
             ${{ runner.temp }}/image
             ${{ runner.temp }}/driver
             ${{ runner.temp }}/image-host.tap
+            ${{ runner.temp }}/lifecycle.json
           if-no-files-found: error
           retention-days: 14
